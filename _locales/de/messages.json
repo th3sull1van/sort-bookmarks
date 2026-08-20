@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Lesezeichen-Sortierer"
+  },
+  "extDescription": {
+    "message": "Organisieren und sortieren Sie Ihre Chrome-Lesezeichen und Ordner nach Name, URL oder Erstellungsdatum."
+  },
+  "appTitle": {
+    "message": "Lesezeichen-Sortierer"
+  },
+  "appSubtitle": {
+    "message": "Lesezeichen und Ordner organisieren"
+  },
+  "labelTargetFolder": {
+    "message": "Zu sortierender Bereich:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 Alle Lesezeichen"
+  },
+  "optBookmarksBar": {
+    "message": "📌 Lesezeichenleiste"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 Weitere Lesezeichen"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 Mobile Lesezeichen"
+  },
+  "labelSortBy": {
+    "message": "Sortierkriterium:"
+  },
+  "sortTitle": {
+    "message": "🔤 Titel / Name"
+  },
+  "sortTitleDesc": {
+    "message": "Alphabetisch (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / Website"
+  },
+  "sortUrlDesc": {
+    "message": "Nach Domain gruppieren"
+  },
+  "sortDate": {
+    "message": "📅 Hinzugefügt am"
+  },
+  "sortDateDesc": {
+    "message": "Nach Erstellungsdatum"
+  },
+  "labelDirection": {
+    "message": "Richtung:"
+  },
+  "dirAsc": {
+    "message": "Aufsteigend (A-Z / Älteste)"
+  },
+  "dirDesc": {
+    "message": "Absteigend (Z-A / Neueste)"
+  },
+  "labelFolderPosition": {
+    "message": "Ordnerposition:"
+  },
+  "posTop": {
+    "message": "Ordner oben"
+  },
+  "posBottom": {
+    "message": "Ordner unten"
+  },
+  "posMixed": {
+    "message": "Alles mischen"
+  },
+  "optRecursive": {
+    "message": "Unterordner einbeziehen"
+  },
+  "optRecursiveDesc": {
+    "message": "Auf alle Unterebenen anwenden"
+  },
+  "optAutoSort": {
+    "message": "Echtzeit-Autosortierung"
+  },
+  "optAutoSortDesc": {
+    "message": "Sortiert den Ordner automatisch, wenn ein neues Lesezeichen hinzugefügt wird"
+  },
+  "btnSort": {
+    "message": "Lesezeichen jetzt sortieren"
+  },
+  "btnSorting": {
+    "message": "Sortiere..."
+  },
+  "statusProcessing": {
+    "message": "Verarbeite „$1“...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "Erfolg! $1 Ordner geprüft und $2 Elemente neu angeordnet.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "Alles bereit! Die Lesezeichen in diesem Bereich waren bereits perfekt sortiert."
+  },
+  "statusCalculating": {
+    "message": "Berechne..."
+  },
+  "badgeStats": {
+    "message": "$1 Lesezeichen • $2 Ordner",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • Sicher & Schnell"
+  },
+  "untitled": {
+    "message": "Ohne Titel"
+  }
+}

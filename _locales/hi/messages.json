@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "बुकमार्क सॉर्टर"
+  },
+  "extDescription": {
+    "message": "नाम, URL या दिनांक के आधार पर अपने Chrome बुकमार्क और फ़ोल्डर्स को व्यवस्थित करें।"
+  },
+  "appTitle": {
+    "message": "बुकमार्क सॉर्टर"
+  },
+  "appSubtitle": {
+    "message": "अपने बुकमार्क और फ़ोल्डर व्यवस्थित करें"
+  },
+  "labelTargetFolder": {
+    "message": "कहाँ व्यवस्थित करें:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 सभी बुकमार्क"
+  },
+  "optBookmarksBar": {
+    "message": "📌 बुकमार्क बार"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 अन्य बुकमार्क"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 मोबाइल बुकमार्क"
+  },
+  "labelSortBy": {
+    "message": "सॉर्टिंग का आधार:"
+  },
+  "sortTitle": {
+    "message": "🔤 शीर्षक / नाम"
+  },
+  "sortTitleDesc": {
+    "message": "वर्णानुक्रम (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / साइट"
+  },
+  "sortUrlDesc": {
+    "message": "डोमेन अनुसार"
+  },
+  "sortDate": {
+    "message": "📅 जोड़ने की तारीख"
+  },
+  "sortDateDesc": {
+    "message": "निर्माण तिथि द्वारा"
+  },
+  "labelDirection": {
+    "message": "दिशा:"
+  },
+  "dirAsc": {
+    "message": "आरोही (A-Z / पुराना)"
+  },
+  "dirDesc": {
+    "message": "अवरोही (Z-A / नया)"
+  },
+  "labelFolderPosition": {
+    "message": "फ़ोल्डर की स्थिति:"
+  },
+  "posTop": {
+    "message": "फ़ोल्डर सबसे ऊपर"
+  },
+  "posBottom": {
+    "message": "फ़ोल्डर सबसे नीचे"
+  },
+  "posMixed": {
+    "message": "एक साथ मिलाएं"
+  },
+  "optRecursive": {
+    "message": "सबफ़ोल्डर शामिल करें"
+  },
+  "optRecursiveDesc": {
+    "message": "सभी आंतरिक स्तरों पर लागू करें"
+  },
+  "optAutoSort": {
+    "message": "रीयल-टाइम ऑटो-सॉर्ट"
+  },
+  "optAutoSortDesc": {
+    "message": "नया बुकमार्क जुड़ने पर फ़ोल्डर स्वचालित रूप से सॉर्ट करें"
+  },
+  "btnSort": {
+    "message": "अभी बुकमार्क सॉर्ट करें"
+  },
+  "btnSorting": {
+    "message": "सॉर्ट किया जा रहा है..."
+  },
+  "statusProcessing": {
+    "message": "\"$1\" पर कार्रवाई हो रही है...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "सफलता! $1 फ़ोल्डर जाँचे गए और $2 आइटम पुनर्व्यवस्थित किए गए।",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "सब तैयार है! इस क्षेत्र के बुकमार्क पहले से ही क्रमबद्ध हैं।"
+  },
+  "statusCalculating": {
+    "message": "गणना हो रही है..."
+  },
+  "badgeStats": {
+    "message": "$1 बुकमार्क • $2 फ़ोल्डर",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • सुरक्षित और तेज़"
+  },
+  "untitled": {
+    "message": "शीर्षकहीन"
+  }
+}

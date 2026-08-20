@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Yer İşareti Sıralayıcı"
+  },
+  "extDescription": {
+    "message": "Chrome yer işaretlerinizi ve klasörlerinizi ada, URL'ye veya ekleme tarihine göre düzenleyin ve sıralayın."
+  },
+  "appTitle": {
+    "message": "Yer İşareti Sıralayıcı"
+  },
+  "appSubtitle": {
+    "message": "Yer işaretlerinizi ve klasörlerinizi düzenleyin"
+  },
+  "labelTargetFolder": {
+    "message": "Düzenleme konumu:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 Tüm Yer İşaretleri"
+  },
+  "optBookmarksBar": {
+    "message": "📌 Yer İşareti Çubuğu"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 Diğer Yer İşaretleri"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 Mobil Yer İşaretleri"
+  },
+  "labelSortBy": {
+    "message": "Sıralama ölçütü:"
+  },
+  "sortTitle": {
+    "message": "🔤 Başlık / Ad"
+  },
+  "sortTitleDesc": {
+    "message": "Alfabetik (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / Site"
+  },
+  "sortUrlDesc": {
+    "message": "Alan adına göre grupla"
+  },
+  "sortDate": {
+    "message": "📅 Eklenme Tarihi"
+  },
+  "sortDateDesc": {
+    "message": "Oluşturma tarihine göre"
+  },
+  "labelDirection": {
+    "message": "Yön:"
+  },
+  "dirAsc": {
+    "message": "Artan (A-Z / En Eski)"
+  },
+  "dirDesc": {
+    "message": "Azalan (Z-A / En Yeni)"
+  },
+  "labelFolderPosition": {
+    "message": "Klasör Konumu:"
+  },
+  "posTop": {
+    "message": "Klasörler üstte"
+  },
+  "posBottom": {
+    "message": "Klasörler altta"
+  },
+  "posMixed": {
+    "message": "Hepsini karıştır"
+  },
+  "optRecursive": {
+    "message": "Alt klasörleri dahil et"
+  },
+  "optRecursiveDesc": {
+    "message": "Tüm alt düzeylere uygula"
+  },
+  "optAutoSort": {
+    "message": "Gerçek Zamanlı Otomatik Sıralama"
+  },
+  "optAutoSortDesc": {
+    "message": "Yeni bir yer işareti eklendiğinde klasörü otomatik olarak sıralar"
+  },
+  "btnSort": {
+    "message": "Yer İşaretlerini Sırala"
+  },
+  "btnSorting": {
+    "message": "Sıralanıyor..."
+  },
+  "statusProcessing": {
+    "message": "\"$1\" işleniyor...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "Başarılı! $1 klasör kontrol edildi ve $2 öğe yeniden düzenlendi.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "Harika! Bu kapsamdaki yer işaretleri zaten mükemmel sıralanmış."
+  },
+  "statusCalculating": {
+    "message": "Hesaplanıyor..."
+  },
+  "badgeStats": {
+    "message": "$1 yer işareti • $2 klasör",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • Güvenli ve Hızlı"
+  },
+  "untitled": {
+    "message": "Başlıksız"
+  }
+}

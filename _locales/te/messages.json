@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "బుక్‌మార్క్ సార్టర్"
+  },
+  "extDescription": {
+    "message": "పేరు, URL లేదా తేదీ ఆధారంగా మీ Chrome బుక్‌మార్క్‌లు మరియు ఫోల్డర్‌లను క్రమబద్ధీకరించండి."
+  },
+  "appTitle": {
+    "message": "బుక్‌మార్క్ సార్టర్"
+  },
+  "appSubtitle": {
+    "message": "మీ బుక్‌మార్క్‌లు మరియు ఫోల్డర్‌లను అమర్చండి"
+  },
+  "labelTargetFolder": {
+    "message": "ఎక్కడ నిర్వహించాలి:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 అన్ని బుక్‌మార్క్‌లు"
+  },
+  "optBookmarksBar": {
+    "message": "📌 బుక్‌మార్క్‌ల బార్"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 ఇతర బుక్‌మార్క్‌లు"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 మొబైల్ బుక్‌మార్క్‌లు"
+  },
+  "labelSortBy": {
+    "message": "క్రమబద్ధీకరణ ప్రమాణం:"
+  },
+  "sortTitle": {
+    "message": "🔤 శీర్షిక / పేరు"
+  },
+  "sortTitleDesc": {
+    "message": "అక్షర క్రమం (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / సైట్"
+  },
+  "sortUrlDesc": {
+    "message": "డొమైన్ వారీగా"
+  },
+  "sortDate": {
+    "message": "📅 జోడించిన తేదీ"
+  },
+  "sortDateDesc": {
+    "message": "సృష్టించిన తేదీ ప్రకారం"
+  },
+  "labelDirection": {
+    "message": "దిశ:"
+  },
+  "dirAsc": {
+    "message": "ఆరోహణ (A-Z / పాతవి)"
+  },
+  "dirDesc": {
+    "message": "అవరోహణ (Z-A / కొత్తవి)"
+  },
+  "labelFolderPosition": {
+    "message": "ఫోల్డర్ స్థానం:"
+  },
+  "posTop": {
+    "message": "ఫోల్డర్‌లు పైభాగంలో"
+  },
+  "posBottom": {
+    "message": "ఫోల్డర్‌లు దిగువన"
+  },
+  "posMixed": {
+    "message": "అన్నీ కలపండి"
+  },
+  "optRecursive": {
+    "message": "సబ్‌ఫోల్డర్‌లను చేర్చండి"
+  },
+  "optRecursiveDesc": {
+    "message": "అన్ని అంతర్గత స్థాయిలకు వర్తింపజేయండి"
+  },
+  "optAutoSort": {
+    "message": "రియల్-టైమ్ ఆటో-సార్ట్"
+  },
+  "optAutoSortDesc": {
+    "message": "కొత్త బుక్‌మార్క్ జోడించినప్పుడు ఫోల్డర్‌ను స్వయంచాలకంగా క్రమబద్ధీకరిస్తుంది"
+  },
+  "btnSort": {
+    "message": "ఇప్పుడే క్రమబద్ధీకరించండి"
+  },
+  "btnSorting": {
+    "message": "క్రమబద్ధీకరిస్తోంది..."
+  },
+  "statusProcessing": {
+    "message": "\"$1\" ప్రాసెస్ చేస్తోంది...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "విజయం! $1 ఫోల్డర్‌లు తనిఖీ చేయబడ్డాయి మరియు $2 అంశాలు పునర్వ్యవస్థీకరించబడ్డాయి.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "అన్నీ సిద్ధంగా ఉన్నాయి! ఈ పరిధిలోని బుక్‌మార్క్‌లు ఇప్పటికే క్రమబద్ధీకరించబడ్డాయి."
+  },
+  "statusCalculating": {
+    "message": "లెక్కిస్తోంది..."
+  },
+  "badgeStats": {
+    "message": "$1 బుక్‌మార్క్‌లు • $2 ఫోల్డర్‌లు",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • సురక్షితమైన & వేగవంతమైన"
+  },
+  "untitled": {
+    "message": "శీర్షిక లేనిది"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "புக்மார்க் வரிசைப்படுத்தி"
+  },
+  "extDescription": {
+    "message": "பெயர், URL அல்லது தேதி வாரியாக உங்கள் Chrome புக்மார்க்குகள் மற்றும் கோப்புறைகளை ஒழுங்கமைக்கவும்."
+  },
+  "appTitle": {
+    "message": "புக்மார்க் வரிசைப்படுத்தி"
+  },
+  "appSubtitle": {
+    "message": "புக்மார்க்குகள் மற்றும் கோப்புறைகளை ஒழுங்கமைக்கவும்"
+  },
+  "labelTargetFolder": {
+    "message": "எங்கு ஒழுங்கமைக்க வேண்டும்:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 அனைத்து புக்மார்க்குகளும்"
+  },
+  "optBookmarksBar": {
+    "message": "📌 புக்மார்க் பட்டி"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 பிற புக்மார்க்குகள்"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 மொபைல் புக்மார்க்குகள்"
+  },
+  "labelSortBy": {
+    "message": "வரிசைப்படுத்தும் முறை:"
+  },
+  "sortTitle": {
+    "message": "🔤 தலைப்பு / பெயர்"
+  },
+  "sortTitleDesc": {
+    "message": "அகரவரிசை (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / தளம்"
+  },
+  "sortUrlDesc": {
+    "message": "டொமைன் வாரியாக"
+  },
+  "sortDate": {
+    "message": "📅 சேர்க்கப்பட்ட தேதி"
+  },
+  "sortDateDesc": {
+    "message": "உருவாக்கப்பட்ட தேதி வாரியாக"
+  },
+  "labelDirection": {
+    "message": "திசை:"
+  },
+  "dirAsc": {
+    "message": "ஏறுவரிசை (A-Z / பழையது)"
+  },
+  "dirDesc": {
+    "message": "இறங்குவரிசை (Z-A / புதியது)"
+  },
+  "labelFolderPosition": {
+    "message": "கோப்புறையின் நிலை:"
+  },
+  "posTop": {
+    "message": "கோப்புறைகள் மேலே"
+  },
+  "posBottom": {
+    "message": "கோப்புறைகள் கீழே"
+  },
+  "posMixed": {
+    "message": "அனைத்தையும் கலக்கவும்"
+  },
+  "optRecursive": {
+    "message": "துணை கோப்புறைகளைச் சேர்க்கவும்"
+  },
+  "optRecursiveDesc": {
+    "message": "அனைத்து நிலைகளுக்கும் பயன்படுத்தவும்"
+  },
+  "optAutoSort": {
+    "message": "நிகழ்நேர தானியங்கு வரிசைப்படுத்தல்"
+  },
+  "optAutoSortDesc": {
+    "message": "புதிய புக்மார்க் சேர்க்கப்படும்போது கோப்புறையை தானாகவே வரிசைப்படுத்துகிறது"
+  },
+  "btnSort": {
+    "message": "இப்போதே வரிசைப்படுத்தவும்"
+  },
+  "btnSorting": {
+    "message": "வரிசைப்படுத்துகிறது..."
+  },
+  "statusProcessing": {
+    "message": "\"$1\" செயலாக்கப்படுகிறது...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "வெற்றி! $1 கோப்புறைகள் சரிபார்க்கப்பட்டு $2 உருப்படிகள் மாற்றியமைக்கப்பட்டன.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "அனைத்தும் தயார்! இந்த பகுதியில் உள்ள புக்மார்க்குகள் ஏற்கனவே சரியாக உள்ளன."
+  },
+  "statusCalculating": {
+    "message": "கணக்கிடுகிறது..."
+  },
+  "badgeStats": {
+    "message": "$1 புக்மார்க்குகள் • $2 கோப்புறைகள்",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • பாதுகாப்பானது & விரைவானது"
+  },
+  "untitled": {
+    "message": "தலைப்பற்றது"
+  }
+}

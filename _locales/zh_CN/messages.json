@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "书签排序器"
+  },
+  "extDescription": {
+    "message": "按名称、网址或添加日期整理和排序您的 Chrome 书签及文件夹。"
+  },
+  "appTitle": {
+    "message": "书签排序器"
+  },
+  "appSubtitle": {
+    "message": "轻松整理您的书签和文件夹"
+  },
+  "labelTargetFolder": {
+    "message": "整理范围："
+  },
+  "optAllBookmarks": {
+    "message": "🌐 所有书签"
+  },
+  "optBookmarksBar": {
+    "message": "📌 书签栏"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 其他书签"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 移动设备书签"
+  },
+  "labelSortBy": {
+    "message": "排序依据："
+  },
+  "sortTitle": {
+    "message": "🔤 标题 / 名称"
+  },
+  "sortTitleDesc": {
+    "message": "按字母顺序 (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 网址 / 网站"
+  },
+  "sortUrlDesc": {
+    "message": "按域名分组"
+  },
+  "sortDate": {
+    "message": "📅 添加日期"
+  },
+  "sortDateDesc": {
+    "message": "按创建时间"
+  },
+  "labelDirection": {
+    "message": "排序方向："
+  },
+  "dirAsc": {
+    "message": "升序 (A-Z / 较早)"
+  },
+  "dirDesc": {
+    "message": "降序 (Z-A / 较新)"
+  },
+  "labelFolderPosition": {
+    "message": "文件夹位置："
+  },
+  "posTop": {
+    "message": "文件夹置顶"
+  },
+  "posBottom": {
+    "message": "文件夹置底"
+  },
+  "posMixed": {
+    "message": "混合排序"
+  },
+  "optRecursive": {
+    "message": "包含子文件夹"
+  },
+  "optRecursiveDesc": {
+    "message": "将排序应用至所有嵌套层级"
+  },
+  "optAutoSort": {
+    "message": "实时自动排序"
+  },
+  "optAutoSortDesc": {
+    "message": "添加新书签时自动整理所在文件夹"
+  },
+  "btnSort": {
+    "message": "立即排序书签"
+  },
+  "btnSorting": {
+    "message": "正在排序..."
+  },
+  "statusProcessing": {
+    "message": "正在处理“$1”...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "成功！已检查 $1 个文件夹，重新排列 $2 个项目。",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "太棒了！该范围内的书签已按顺序排列。"
+  },
+  "statusCalculating": {
+    "message": "正在计算..."
+  },
+  "badgeStats": {
+    "message": "$1 个书签 • $2 个文件夹",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • 安全快捷"
+  },
+  "untitled": {
+    "message": "未命名"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Trieur de Favoris"
+  },
+  "extDescription": {
+    "message": "Organisez et triez vos favoris et dossiers Chrome par nom, URL ou date de création."
+  },
+  "appTitle": {
+    "message": "Trieur de Favoris"
+  },
+  "appSubtitle": {
+    "message": "Organisez vos favoris et dossiers"
+  },
+  "labelTargetFolder": {
+    "message": "Emplacement à trier :"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 Tous les favoris"
+  },
+  "optBookmarksBar": {
+    "message": "📌 Barre de favoris"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 Autres favoris"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 Favoris mobiles"
+  },
+  "labelSortBy": {
+    "message": "Critère de tri :"
+  },
+  "sortTitle": {
+    "message": "🔤 Titre / Nom"
+  },
+  "sortTitleDesc": {
+    "message": "Ordre alphabétique (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / Site"
+  },
+  "sortUrlDesc": {
+    "message": "Grouper par domaine"
+  },
+  "sortDate": {
+    "message": "📅 Date d'ajout"
+  },
+  "sortDateDesc": {
+    "message": "Par date de création"
+  },
+  "labelDirection": {
+    "message": "Direction :"
+  },
+  "dirAsc": {
+    "message": "Croissant (A-Z / Ancien)"
+  },
+  "dirDesc": {
+    "message": "Décroissant (Z-A / Récent)"
+  },
+  "labelFolderPosition": {
+    "message": "Position des dossiers :"
+  },
+  "posTop": {
+    "message": "Dossiers en haut"
+  },
+  "posBottom": {
+    "message": "Dossiers en bas"
+  },
+  "posMixed": {
+    "message": "Mélanger tout"
+  },
+  "optRecursive": {
+    "message": "Inclure les sous-dossiers"
+  },
+  "optRecursiveDesc": {
+    "message": "Appliquer à tous les sous-niveaux"
+  },
+  "optAutoSort": {
+    "message": "Tri automatique en temps réel"
+  },
+  "optAutoSortDesc": {
+    "message": "Trie automatiquement le dossier lors de l'ajout d'un favori"
+  },
+  "btnSort": {
+    "message": "Trier les Favoris Maintenant"
+  },
+  "btnSorting": {
+    "message": "Tri en cours..."
+  },
+  "statusProcessing": {
+    "message": "Traitement de « $1 »...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "Succès ! $1 dossier(s) vérifié(s) et $2 élément(s) réorganisé(s).",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "Terminé ! Vos favoris étaient déjà parfaitement triés."
+  },
+  "statusCalculating": {
+    "message": "Calcul en cours..."
+  },
+  "badgeStats": {
+    "message": "$1 favoris • $2 dossiers",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • Sûr & Rapide"
+  },
+  "untitled": {
+    "message": "Sans titre"
+  }
+}

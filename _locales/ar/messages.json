@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "منظم الإشارات المرجعية"
+  },
+  "extDescription": {
+    "message": "تنظيم وترتيب إشارات Chrome المرجعية والمجلدات حسب الاسم أو الرابط أو تاريخ الإضافة."
+  },
+  "appTitle": {
+    "message": "منظم الإشارات المرجعية"
+  },
+  "appSubtitle": {
+    "message": "تنظيم الإشارات المرجعية والمجلدات بسهولة"
+  },
+  "labelTargetFolder": {
+    "message": "مكان التنظيم:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 كل الإشارات المرجعية"
+  },
+  "optBookmarksBar": {
+    "message": "📌 شريط الإشارات"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 إشارات أخرى"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 إشارات الجوال"
+  },
+  "labelSortBy": {
+    "message": "معيار الترتيب:"
+  },
+  "sortTitle": {
+    "message": "🔤 العنوان / الاسم"
+  },
+  "sortTitleDesc": {
+    "message": "أبجدياً (أ-ي)"
+  },
+  "sortUrl": {
+    "message": "🔗 الرابط / الموقع"
+  },
+  "sortUrlDesc": {
+    "message": "تجميع حسب النطاق"
+  },
+  "sortDate": {
+    "message": "📅 تاريخ الإضافة"
+  },
+  "sortDateDesc": {
+    "message": "حسب تاريخ الإنشاء"
+  },
+  "labelDirection": {
+    "message": "الاتجاه:"
+  },
+  "dirAsc": {
+    "message": "تصاعدي (أ-ي / الأقدم)"
+  },
+  "dirDesc": {
+    "message": "تنازلي (ي-أ / الأحدث)"
+  },
+  "labelFolderPosition": {
+    "message": "موضع المجلدات:"
+  },
+  "posTop": {
+    "message": "المجلدات في الأعلى"
+  },
+  "posBottom": {
+    "message": "المجلدات في الأسفل"
+  },
+  "posMixed": {
+    "message": "خلط الكل"
+  },
+  "optRecursive": {
+    "message": "تضمين المجلدات الفرعية"
+  },
+  "optRecursiveDesc": {
+    "message": "تطبيق الترتيب على جميع المستويات"
+  },
+  "optAutoSort": {
+    "message": "ترتيب تلقائي في الوقت الفعلي"
+  },
+  "optAutoSortDesc": {
+    "message": "ترتيب المجلد تلقائيًا عند إضافة إشارة مرجعية جديدة"
+  },
+  "btnSort": {
+    "message": "ترتيب الإشارات الآن"
+  },
+  "btnSorting": {
+    "message": "جاري الترتيب..."
+  },
+  "statusProcessing": {
+    "message": "جاري معالجة \"$1\"...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "تم بنجاح! تم فحص $1 مجلد(ات) وإعادة ترتيب $2 عنصر(عناصر).",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "كل شيء جاهز! الإشارات في هذا النطاق مرتبة بالفعل."
+  },
+  "statusCalculating": {
+    "message": "جاري الحساب..."
+  },
+  "badgeStats": {
+    "message": "$1 إشارة • $2 مجلد",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • آمن وسريع"
+  },
+  "untitled": {
+    "message": "بدون عنوان"
+  }
+}

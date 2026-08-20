@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Sắp Xếp Dấu Trang"
+  },
+  "extDescription": {
+    "message": "Sắp xếp dấu trang và thư mục Chrome theo tên, URL hoặc ngày tạo dễ dàng."
+  },
+  "appTitle": {
+    "message": "Sắp Xếp Dấu Trang"
+  },
+  "appSubtitle": {
+    "message": "Quản lý dấu trang và thư mục"
+  },
+  "labelTargetFolder": {
+    "message": "Vị trí sắp xếp:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 Tất cả dấu trang"
+  },
+  "optBookmarksBar": {
+    "message": "📌 Thanh dấu trang"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 Dấu trang khác"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 Dấu trang di động"
+  },
+  "labelSortBy": {
+    "message": "Tiêu chí sắp xếp:"
+  },
+  "sortTitle": {
+    "message": "🔤 Tiêu đề / Tên"
+  },
+  "sortTitleDesc": {
+    "message": "Theo bảng chữ cái (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / Trang web"
+  },
+  "sortUrlDesc": {
+    "message": "Nhóm theo tên miền"
+  },
+  "sortDate": {
+    "message": "📅 Ngày thêm"
+  },
+  "sortDateDesc": {
+    "message": "Theo ngày tạo"
+  },
+  "labelDirection": {
+    "message": "Thứ tự:"
+  },
+  "dirAsc": {
+    "message": "Tăng dần (A-Z / Cũ nhất)"
+  },
+  "dirDesc": {
+    "message": "Giảm dần (Z-A / Mới nhất)"
+  },
+  "labelFolderPosition": {
+    "message": "Vị trí thư mục:"
+  },
+  "posTop": {
+    "message": "Thư mục ở trên"
+  },
+  "posBottom": {
+    "message": "Thư mục ở dưới"
+  },
+  "posMixed": {
+    "message": "Trộn lẫn tất cả"
+  },
+  "optRecursive": {
+    "message": "Bao gồm thư mục con"
+  },
+  "optRecursiveDesc": {
+    "message": "Áp dụng cho tất cả các cấp bên trong"
+  },
+  "optAutoSort": {
+    "message": "Tự động sắp xếp thời gian thực"
+  },
+  "optAutoSortDesc": {
+    "message": "Tự động sắp xếp lại thư mục khi thêm dấu trang mới"
+  },
+  "btnSort": {
+    "message": "Sắp Xếp Dấu Trang Ngay"
+  },
+  "btnSorting": {
+    "message": "Đang sắp xếp..."
+  },
+  "statusProcessing": {
+    "message": "Đang xử lý \"$1\"...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "Thành công! Đã kiểm tra $1 thư mục và sắp xếp lại $2 mục.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "Hoàn tất! Các dấu trang trong phạm vi này đã được sắp xếp chuẩn xác."
+  },
+  "statusCalculating": {
+    "message": "Đang tính toán..."
+  },
+  "badgeStats": {
+    "message": "$1 dấu trang • $2 thư mục",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • An toàn & Nhanh chóng"
+  },
+  "untitled": {
+    "message": "Không có tiêu đề"
+  }
+}

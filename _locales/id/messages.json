@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Pengurut Bookmark"
+  },
+  "extDescription": {
+    "message": "Atur dan urutkan bookmark dan folder Chrome berdasarkan nama, URL, atau tanggal dibuat."
+  },
+  "appTitle": {
+    "message": "Pengurut Bookmark"
+  },
+  "appSubtitle": {
+    "message": "Atur bookmark dan folder Anda"
+  },
+  "labelTargetFolder": {
+    "message": "Lokasi pengurutan:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 Semua Bookmark"
+  },
+  "optBookmarksBar": {
+    "message": "📌 Bilah Bookmark"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 Bookmark Lainnya"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 Bookmark Seluler"
+  },
+  "labelSortBy": {
+    "message": "Kriteria pengurutan:"
+  },
+  "sortTitle": {
+    "message": "🔤 Judul / Nama"
+  },
+  "sortTitleDesc": {
+    "message": "Alfabetis (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / Situs"
+  },
+  "sortUrlDesc": {
+    "message": "Kelompokkan menurut domain"
+  },
+  "sortDate": {
+    "message": "📅 Tanggal Ditambahkan"
+  },
+  "sortDateDesc": {
+    "message": "Berdasarkan tanggal dibuat"
+  },
+  "labelDirection": {
+    "message": "Arah:"
+  },
+  "dirAsc": {
+    "message": "Menaik (A-Z / Terlama)"
+  },
+  "dirDesc": {
+    "message": "Menurun (Z-A / Terbaru)"
+  },
+  "labelFolderPosition": {
+    "message": "Posisi Folder:"
+  },
+  "posTop": {
+    "message": "Folder di atas"
+  },
+  "posBottom": {
+    "message": "Folder di bawah"
+  },
+  "posMixed": {
+    "message": "Campur semua"
+  },
+  "optRecursive": {
+    "message": "Sertakan subfolder"
+  },
+  "optRecursiveDesc": {
+    "message": "Terapkan ke semua tingkat di dalamnya"
+  },
+  "optAutoSort": {
+    "message": "Pengurutan Otomatis Real-Time"
+  },
+  "optAutoSortDesc": {
+    "message": "Mengurutkan folder secara otomatis saat bookmark baru ditambahkan"
+  },
+  "btnSort": {
+    "message": "Urutkan Bookmark Sekarang"
+  },
+  "btnSorting": {
+    "message": "Mengurutkan..."
+  },
+  "statusProcessing": {
+    "message": "Memproses \"$1\"...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "Berhasil! $1 folder diperiksa dan $2 item diatur ulang.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "Selesai! Bookmark dalam cakupan ini sudah tersusun rapi."
+  },
+  "statusCalculating": {
+    "message": "Menghitung..."
+  },
+  "badgeStats": {
+    "message": "$1 bookmark • $2 folder",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • Aman & Cepat"
+  },
+  "untitled": {
+    "message": "Tanpa judul"
+  }
+}

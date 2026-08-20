@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="appTitle">Bookmark Sorter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-title">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="appTitle">Organizador de Marcadores</h1>
+          <p class="subtitle" data-i18n="appSubtitle">Organize seus favoritos e pastas</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="app-body">
+      <!-- Target Folder / Scope -->
+      <div class="form-group">
+        <label for="targetFolder" class="form-label">
+          <span class="label-icon">📂</span>
+          <span data-i18n="labelTargetFolder">Onde organizar:</span>
+        </label>
+        <div class="select-wrapper">
+          <select id="targetFolder" class="form-select">
+            <option value="all" data-i18n="optAllBookmarks">🌐 Todos os Marcadores</option>
+            <option value="1" data-i18n="optBookmarksBar">📌 Barra de favoritos</option>
+            <option value="2" data-i18n="optOtherBookmarks">📁 Outros favoritos</option>
+          </select>
+        </div>
+        <div id="scopeInfo" class="scope-info">
+          <span id="scopeStats" class="badge" data-i18n="statusCalculating">Calculando...</span>
+        </div>
+      </div>
+
+      <!-- Sort Criteria -->
+      <div class="form-group">
+        <label class="form-label">
+          <span class="label-icon">🎯</span>
+          <span data-i18n="labelSortBy">Critério de ordenação:</span>
+        </label>
+        <div class="radio-grid">
+          <label class="radio-card">
+            <input type="radio" name="sortBy" value="title" checked>
+            <div class="card-content">
+              <span class="card-title" data-i18n="sortTitle">🔤 Título / Nome</span>
+              <span class="card-desc" data-i18n="sortTitleDesc">Ordem alfabética (A-Z)</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="sortBy" value="url">
+            <div class="card-content">
+              <span class="card-title" data-i18n="sortUrl">🔗 URL / Site</span>
+              <span class="card-desc" data-i18n="sortUrlDesc">Agrupar por domínio</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="sortBy" value="dateAdded">
+            <div class="card-content">
+              <span class="card-title" data-i18n="sortDate">📅 Data de Adição</span>
+              <span class="card-desc" data-i18n="sortDateDesc">Por data de criação</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Direction & Placement Row -->
+      <div class="grid-2-cols">
+        <!-- Order Direction -->
+        <div class="form-group">
+          <label for="sortOrder" class="form-label">
+            <span class="label-icon">↕️</span>
+            <span data-i18n="labelDirection">Direção:</span>
+          </label>
+          <select id="sortOrder" class="form-select">
+            <option value="asc" data-i18n="dirAsc">Crescente (A-Z / Antigo)</option>
+            <option value="desc" data-i18n="dirDesc">Decrescente (Z-A / Recente)</option>
+          </select>
+        </div>
+
+        <!-- Folder Position -->
+        <div class="form-group">
+          <label for="folderPosition" class="form-label">
+            <span class="label-icon">📁</span>
+            <span data-i18n="labelFolderPosition">Posição das Pastas:</span>
+          </label>
+          <select id="folderPosition" class="form-select">
+            <option value="top" data-i18n="posTop">Pastas no topo</option>
+            <option value="bottom" data-i18n="posBottom">Pastas no final</option>
+            <option value="mixed" data-i18n="posMixed">Misturar tudo</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Options Checkboxes -->
+      <div class="options-container">
+        <label class="checkbox-label">
+          <input type="checkbox" id="recursive" checked>
+          <span class="checkbox-custom"></span>
+          <span class="checkbox-text">
+            <strong data-i18n="optRecursive">Incluir subpastas</strong>
+            <small data-i18n="optRecursiveDesc">Aplica a ordenação a todos os níveis internos</small>
+          </span>
+        </label>
+      </div>
+
+      <!-- Auto-Sort Feature Toggle -->
+      <div class="auto-sort-container">
+        <label class="switch-label" for="autoSortEnabled">
+          <div class="switch-info">
+            <span class="switch-title">
+              <span class="switch-icon">⚡</span>
+              <strong data-i18n="optAutoSort">Ordenação Automática</strong>
+            </span>
+            <small data-i18n="optAutoSortDesc">Organiza a pasta automaticamente ao adicionar um novo favorito</small>
+          </div>
+          <div class="toggle-switch">
+            <input type="checkbox" id="autoSortEnabled">
+            <span class="slider"></span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Status and Progress -->
+      <div id="progressContainer" class="progress-container hidden">
+        <div class="progress-bar-bg">
+          <div id="progressBar" class="progress-bar-fill"></div>
+        </div>
+        <div id="statusText" class="status-text" data-i18n="btnSorting">Processando...</div>
+      </div>
+
+      <div id="resultBox" class="result-box hidden">
+        <div class="result-icon" id="resultIcon">✅</div>
+        <div class="result-message" id="resultMessage">Favoritos organizados com sucesso!</div>
+      </div>
+
+      <!-- Action Button -->
+      <button id="btnSort" class="btn-primary">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M6 12h12M9 18h6" />
+          </svg>
+        </span>
+        <span id="btnText" data-i18n="btnSort">Organizar Marcadores Agora</span>
+      </button>
+    </main>
+  </div>
+
+  <script src="../scripts/i18n.js"></script>
+  <script src="../scripts/sorter.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

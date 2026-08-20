@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Organizzatore di Preferiti"
+  },
+  "extDescription": {
+    "message": "Organizza e ordina i tuoi preferiti e cartelle di Chrome per nome, URL o data di creazione."
+  },
+  "appTitle": {
+    "message": "Organizzatore di Preferiti"
+  },
+  "appSubtitle": {
+    "message": "Organizza i tuoi preferiti e cartelle"
+  },
+  "labelTargetFolder": {
+    "message": "Dove organizzare:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 Tutti i preferiti"
+  },
+  "optBookmarksBar": {
+    "message": "📌 Barra dei preferiti"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 Altri preferiti"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 Preferiti su dispositivo mobile"
+  },
+  "labelSortBy": {
+    "message": "Criterio di ordinamento:"
+  },
+  "sortTitle": {
+    "message": "🔤 Titolo / Nome"
+  },
+  "sortTitleDesc": {
+    "message": "Ordine alfabetico (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / Sito web"
+  },
+  "sortUrlDesc": {
+    "message": "Raggruppa per dominio"
+  },
+  "sortDate": {
+    "message": "📅 Data di aggiunta"
+  },
+  "sortDateDesc": {
+    "message": "Per data di creazione"
+  },
+  "labelDirection": {
+    "message": "Direzione:"
+  },
+  "dirAsc": {
+    "message": "Crescente (A-Z / Meno recente)"
+  },
+  "dirDesc": {
+    "message": "Decrescente (Z-A / Più recente)"
+  },
+  "labelFolderPosition": {
+    "message": "Posizione delle cartelle:"
+  },
+  "posTop": {
+    "message": "Cartelle in alto"
+  },
+  "posBottom": {
+    "message": "Cartelle in basso"
+  },
+  "posMixed": {
+    "message": "Mescola tutto"
+  },
+  "optRecursive": {
+    "message": "Includi sottocartelle"
+  },
+  "optRecursiveDesc": {
+    "message": "Applica l'ordinamento a tutti i livelli"
+  },
+  "optAutoSort": {
+    "message": "Ordinamento automatico in tempo reale"
+  },
+  "optAutoSortDesc": {
+    "message": "Ordina automaticamente la cartella quando viene aggiunto un nuovo preferito"
+  },
+  "btnSort": {
+    "message": "Ordina i Preferiti Adesso"
+  },
+  "btnSorting": {
+    "message": "Ordinamento in corso..."
+  },
+  "statusProcessing": {
+    "message": "Elaborazione di \"$1\"...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "Operazione completata! Verificate $1 cartelle e riorganizzati $2 elementi.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "Tutto pronto! I preferiti selezionati erano già perfettamente ordinati."
+  },
+  "statusCalculating": {
+    "message": "Calcolo in corso..."
+  },
+  "badgeStats": {
+    "message": "$1 preferiti • $2 cartelle",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • Sicuro e Veloce"
+  },
+  "untitled": {
+    "message": "Senza titolo"
+  }
+}

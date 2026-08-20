@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Organizador de Marcadores"
+  },
+  "extDescription": {
+    "message": "Organize e ordene seus favoritos do Chrome por nome, URL ou data de adição, com suporte a pastas e subpastas."
+  },
+  "appTitle": {
+    "message": "Organizador de Marcadores"
+  },
+  "appSubtitle": {
+    "message": "Organize seus favoritos e pastas"
+  },
+  "labelTargetFolder": {
+    "message": "Onde organizar:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 Todos os Marcadores"
+  },
+  "optBookmarksBar": {
+    "message": "📌 Barra de favoritos"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 Outros favoritos"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 Favoritos móveis"
+  },
+  "labelSortBy": {
+    "message": "Critério de ordenação:"
+  },
+  "sortTitle": {
+    "message": "🔤 Título / Nome"
+  },
+  "sortTitleDesc": {
+    "message": "Ordem alfabética (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / Site"
+  },
+  "sortUrlDesc": {
+    "message": "Agrupar por domínio"
+  },
+  "sortDate": {
+    "message": "📅 Data de Adição"
+  },
+  "sortDateDesc": {
+    "message": "Por data de criação"
+  },
+  "labelDirection": {
+    "message": "Direção:"
+  },
+  "dirAsc": {
+    "message": "Crescente (A-Z / Antigo)"
+  },
+  "dirDesc": {
+    "message": "Decrescente (Z-A / Recente)"
+  },
+  "labelFolderPosition": {
+    "message": "Posição das Pastas:"
+  },
+  "posTop": {
+    "message": "Pastas no topo"
+  },
+  "posBottom": {
+    "message": "Pastas no final"
+  },
+  "posMixed": {
+    "message": "Misturar tudo"
+  },
+  "optRecursive": {
+    "message": "Incluir subpastas"
+  },
+  "optRecursiveDesc": {
+    "message": "Aplica a ordenação a todos os níveis internos"
+  },
+  "optAutoSort": {
+    "message": "Ordenação Automática em Tempo Real"
+  },
+  "optAutoSortDesc": {
+    "message": "Organiza a pasta automaticamente ao adicionar um novo favorito"
+  },
+  "btnSort": {
+    "message": "Organizar Marcadores Agora"
+  },
+  "btnSorting": {
+    "message": "Organizando..."
+  },
+  "statusProcessing": {
+    "message": "Processando \"$1\"...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "Sucesso! $1 pasta(s) verificadas e $2 item(ns) reorganizados.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "Tudo certo! Os favoritos deste escopo já estavam perfeitamente ordenados."
+  },
+  "statusCalculating": {
+    "message": "Calculando..."
+  },
+  "badgeStats": {
+    "message": "$1 favoritos • $2 pastas",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • Seguro e Rápido"
+  },
+  "untitled": {
+    "message": "Sem título"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "বুকমার্ক সর্টার"
+  },
+  "extDescription": {
+    "message": "নাম, URL বা তারিখ অনুসারে আপনার Chrome বুকমার্ক এবং ফোল্ডার সাজান।"
+  },
+  "appTitle": {
+    "message": "বুকমার্ক সর্টার"
+  },
+  "appSubtitle": {
+    "message": "আপনার বুকমার্ক এবং ফোল্ডার সাজান"
+  },
+  "labelTargetFolder": {
+    "message": "কোথায় সাজাবেন:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 সমস্ত বুকমার্ক"
+  },
+  "optBookmarksBar": {
+    "message": "📌 বুকমার্ক বার"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 অন্যান্য বুকমার্ক"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 মোবাইল বুকমার্ক"
+  },
+  "labelSortBy": {
+    "message": "সাজানোর ভিত্তি:"
+  },
+  "sortTitle": {
+    "message": "🔤 শিরোনাম / নাম"
+  },
+  "sortTitleDesc": {
+    "message": "বর্ণানুক্রমিক (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / সাইট"
+  },
+  "sortUrlDesc": {
+    "message": "ডোমেন অনুসারে"
+  },
+  "sortDate": {
+    "message": "📅 যোগ করার তারিখ"
+  },
+  "sortDateDesc": {
+    "message": "তৈরির তারিখ অনুসারে"
+  },
+  "labelDirection": {
+    "message": "দিক:"
+  },
+  "dirAsc": {
+    "message": "আরোহী (A-Z / পুরানো)"
+  },
+  "dirDesc": {
+    "message": "অবরোহী (Z-A / নতুন)"
+  },
+  "labelFolderPosition": {
+    "message": "ফোল্ডারের অবস্থান:"
+  },
+  "posTop": {
+    "message": "ফোল্ডার শীর্ষে"
+  },
+  "posBottom": {
+    "message": "ফোল্ডার নিচে"
+  },
+  "posMixed": {
+    "message": "একসাথে মেশান"
+  },
+  "optRecursive": {
+    "message": "সাবফোল্ডার অন্তর্ভুক্ত করুন"
+  },
+  "optRecursiveDesc": {
+    "message": "সকল অভ্যন্তরীণ স্তরে প্রয়োগ করুন"
+  },
+  "optAutoSort": {
+    "message": "রিয়েল-টাইম স্বয়ংক্রিয় সাজানো"
+  },
+  "optAutoSortDesc": {
+    "message": "নতুন বুকমার্ক যোগ করার সময় ফোল্ডারটি স্বয়ংক্রিয়ভাবে সাজায়"
+  },
+  "btnSort": {
+    "message": "এখনই বুকমার্ক সাজান"
+  },
+  "btnSorting": {
+    "message": "সাজানো হচ্ছে..."
+  },
+  "statusProcessing": {
+    "message": "\"$1\" প্রক্রিয়াকরণ করা হচ্ছে...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "সফল! $1 ফোল্ডার পরীক্ষা এবং $2 আইটেম পুনর্বিন্যাস করা হয়েছে।",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "সম্পন্ন! এই পরিধির বুকমার্কগুলি ইতিমধ্যে সাজানো ছিল।"
+  },
+  "statusCalculating": {
+    "message": "গণনা করা হচ্ছে..."
+  },
+  "badgeStats": {
+    "message": "$1 বুকমার্ক • $2 ফোল্ডার",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • নিরাপদ ও দ্রুত"
+  },
+  "untitled": {
+    "message": "শিরোনামহীন"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "ブックマーク並べ替え"
+  },
+  "extDescription": {
+    "message": "Chromeのブックマークやフォルダを名前、URL、追加日時順に整理・並べ替えます。"
+  },
+  "appTitle": {
+    "message": "ブックマーク並べ替え"
+  },
+  "appSubtitle": {
+    "message": "ブックマークとフォルダを簡単整理"
+  },
+  "labelTargetFolder": {
+    "message": "並べ替え対象："
+  },
+  "optAllBookmarks": {
+    "message": "🌐 すべてのブックマーク"
+  },
+  "optBookmarksBar": {
+    "message": "📌 ブックマーク バー"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 その他のブックマーク"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 モバイルのブックマーク"
+  },
+  "labelSortBy": {
+    "message": "並べ替え基準："
+  },
+  "sortTitle": {
+    "message": "🔤 タイトル / 名前"
+  },
+  "sortTitleDesc": {
+    "message": "五十音・アルファベット順"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / サイト"
+  },
+  "sortUrlDesc": {
+    "message": "ドメインごとにグループ化"
+  },
+  "sortDate": {
+    "message": "📅 追加日時"
+  },
+  "sortDateDesc": {
+    "message": "作成日時順"
+  },
+  "labelDirection": {
+    "message": "並び順："
+  },
+  "dirAsc": {
+    "message": "昇順 (A-Z / 古い順)"
+  },
+  "dirDesc": {
+    "message": "降順 (Z-A / 新しい順)"
+  },
+  "labelFolderPosition": {
+    "message": "フォルダの位置："
+  },
+  "posTop": {
+    "message": "フォルダを上に配置"
+  },
+  "posBottom": {
+    "message": "フォルダを下に配置"
+  },
+  "posMixed": {
+    "message": "混在させる"
+  },
+  "optRecursive": {
+    "message": "サブフォルダを含める"
+  },
+  "optRecursiveDesc": {
+    "message": "すべての階層に並べ替えを適用"
+  },
+  "optAutoSort": {
+    "message": "リアルタイム自動並べ替え"
+  },
+  "optAutoSortDesc": {
+    "message": "新しいブックマークが追加された時にフォルダを自動整理"
+  },
+  "btnSort": {
+    "message": "今すぐ並べ替える"
+  },
+  "btnSorting": {
+    "message": "並べ替え中..."
+  },
+  "statusProcessing": {
+    "message": "「$1」を処理中...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "完了！ $1 個のフォルダを確認し、$2 個の項目を並べ替えました。",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "完了！ この対象のブックマークは既に整列されています。"
+  },
+  "statusCalculating": {
+    "message": "計算中..."
+  },
+  "badgeStats": {
+    "message": "$1 個のブックマーク • $2 個のフォルダ",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • 安全＆高速"
+  },
+  "untitled": {
+    "message": "無題"
+  }
+}

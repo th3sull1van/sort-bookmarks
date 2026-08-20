@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Bookmark Sorter"
+  },
+  "extDescription": {
+    "message": "Organize and sort your Chrome bookmarks and folders by name, URL, or creation date."
+  },
+  "appTitle": {
+    "message": "Bookmark Sorter"
+  },
+  "appSubtitle": {
+    "message": "Organize your bookmarks and folders"
+  },
+  "labelTargetFolder": {
+    "message": "Where to organize:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 All Bookmarks"
+  },
+  "optBookmarksBar": {
+    "message": "📌 Bookmarks Bar"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 Other Bookmarks"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 Mobile Bookmarks"
+  },
+  "labelSortBy": {
+    "message": "Sort criteria:"
+  },
+  "sortTitle": {
+    "message": "🔤 Title / Name"
+  },
+  "sortTitleDesc": {
+    "message": "Alphabetical (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / Site"
+  },
+  "sortUrlDesc": {
+    "message": "Group by domain"
+  },
+  "sortDate": {
+    "message": "📅 Date Added"
+  },
+  "sortDateDesc": {
+    "message": "By creation date"
+  },
+  "labelDirection": {
+    "message": "Direction:"
+  },
+  "dirAsc": {
+    "message": "Ascending (A-Z / Oldest)"
+  },
+  "dirDesc": {
+    "message": "Descending (Z-A / Newest)"
+  },
+  "labelFolderPosition": {
+    "message": "Folder Position:"
+  },
+  "posTop": {
+    "message": "Folders on top"
+  },
+  "posBottom": {
+    "message": "Folders at bottom"
+  },
+  "posMixed": {
+    "message": "Mix together"
+  },
+  "optRecursive": {
+    "message": "Include subfolders"
+  },
+  "optRecursiveDesc": {
+    "message": "Apply sorting to all nested levels"
+  },
+  "optAutoSort": {
+    "message": "Auto-Sort in Real-Time"
+  },
+  "optAutoSortDesc": {
+    "message": "Automatically sorts the folder when a new bookmark is added"
+  },
+  "btnSort": {
+    "message": "Sort Bookmarks Now"
+  },
+  "btnSorting": {
+    "message": "Sorting..."
+  },
+  "statusProcessing": {
+    "message": "Processing \"$1\"...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "Success! $1 folder(s) checked and $2 item(s) reorganized.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "All set! The bookmarks in this scope are already perfectly sorted."
+  },
+  "statusCalculating": {
+    "message": "Calculating..."
+  },
+  "badgeStats": {
+    "message": "$1 bookmarks • $2 folders",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • Safe & Fast"
+  },
+  "untitled": {
+    "message": "Untitled"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "북마크 정렬기"
+  },
+  "extDescription": {
+    "message": "Chrome 북마크 및 폴더를 이름, URL 또는 추가된 날짜순으로 정리하고 정렬합니다."
+  },
+  "appTitle": {
+    "message": "북마크 정렬기"
+  },
+  "appSubtitle": {
+    "message": "북마크와 폴더를 간편하게 정리하세요"
+  },
+  "labelTargetFolder": {
+    "message": "정렬 대상:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 모든 북마크"
+  },
+  "optBookmarksBar": {
+    "message": "📌 북마크바"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 기타 북마크"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 모바일 북마크"
+  },
+  "labelSortBy": {
+    "message": "정렬 기준:"
+  },
+  "sortTitle": {
+    "message": "🔤 제목 / 이름"
+  },
+  "sortTitleDesc": {
+    "message": "가나다/알파벳순 (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / 웹사이트"
+  },
+  "sortUrlDesc": {
+    "message": "도메인별 그룹화"
+  },
+  "sortDate": {
+    "message": "📅 추가된 날짜"
+  },
+  "sortDateDesc": {
+    "message": "생성 날짜순"
+  },
+  "labelDirection": {
+    "message": "정렬 방향:"
+  },
+  "dirAsc": {
+    "message": "오름차순 (A-Z / 이전순)"
+  },
+  "dirDesc": {
+    "message": "내림차순 (Z-A / 최신순)"
+  },
+  "labelFolderPosition": {
+    "message": "폴더 위치:"
+  },
+  "posTop": {
+    "message": "폴더를 맨 위에 배치"
+  },
+  "posBottom": {
+    "message": "폴더를 맨 아래에 배치"
+  },
+  "posMixed": {
+    "message": "모두 섞기"
+  },
+  "optRecursive": {
+    "message": "하위 폴더 포함"
+  },
+  "optRecursiveDesc": {
+    "message": "모든 하위 단계에 정렬 적용"
+  },
+  "optAutoSort": {
+    "message": "실시간 자동 정렬"
+  },
+  "optAutoSortDesc": {
+    "message": "새 북마크 추가 시 해당 폴더를 자동으로 정렬합니다"
+  },
+  "btnSort": {
+    "message": "지금 북마크 정렬하기"
+  },
+  "btnSorting": {
+    "message": "정렬 중..."
+  },
+  "statusProcessing": {
+    "message": "\"$1\" 처리 중...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "성공! $1개 폴더를 확인하고 $2개 항목을 재정렬했습니다.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "완료되었습니다! 이 범위의 북마크는 이미 완벽하게 정렬되어 있습니다."
+  },
+  "statusCalculating": {
+    "message": "계산 중..."
+  },
+  "badgeStats": {
+    "message": "북마크 $1개 • 폴더 $2개",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • 안전하고 빠름"
+  },
+  "untitled": {
+    "message": "제목 없음"
+  }
+}

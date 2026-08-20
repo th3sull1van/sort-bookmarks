@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Сортировщик Закладок"
+  },
+  "extDescription": {
+    "message": "Организуйте и сортируйте закладки и папки Chrome по имени, URL или дате добавления."
+  },
+  "appTitle": {
+    "message": "Сортировщик Закладок"
+  },
+  "appSubtitle": {
+    "message": "Организуйте свои закладки и папки"
+  },
+  "labelTargetFolder": {
+    "message": "Где сортировать:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 Все закладки"
+  },
+  "optBookmarksBar": {
+    "message": "📌 Панель закладок"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 Другие закладки"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 Мобильные закладки"
+  },
+  "labelSortBy": {
+    "message": "Критерий сортировки:"
+  },
+  "sortTitle": {
+    "message": "🔤 Название / Имя"
+  },
+  "sortTitleDesc": {
+    "message": "По алфавиту (А-Я)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / Сайт"
+  },
+  "sortUrlDesc": {
+    "message": "Группировка по домену"
+  },
+  "sortDate": {
+    "message": "📅 Дата добавления"
+  },
+  "sortDateDesc": {
+    "message": "По дате создания"
+  },
+  "labelDirection": {
+    "message": "Направление:"
+  },
+  "dirAsc": {
+    "message": "По возрастанию (А-Я / Старые)"
+  },
+  "dirDesc": {
+    "message": "По убыванию (Я-А / Новые)"
+  },
+  "labelFolderPosition": {
+    "message": "Позиция папок:"
+  },
+  "posTop": {
+    "message": "Папки сверху"
+  },
+  "posBottom": {
+    "message": "Папки снизу"
+  },
+  "posMixed": {
+    "message": "Перемешать всё"
+  },
+  "optRecursive": {
+    "message": "Включая подпапки"
+  },
+  "optRecursiveDesc": {
+    "message": "Применить ко всем уровням вложенности"
+  },
+  "optAutoSort": {
+    "message": "Автосортировка в реальном времени"
+  },
+  "optAutoSortDesc": {
+    "message": "Автоматически упорядочивает папку при добавлении новой закладки"
+  },
+  "btnSort": {
+    "message": "Сортировать закладки"
+  },
+  "btnSorting": {
+    "message": "Сортировка..."
+  },
+  "statusProcessing": {
+    "message": "Обработка «$1»...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "Готово! Проверено папок: $1, перемещено элементов: $2.",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "Все закладки в выбранной области уже упорядочены."
+  },
+  "statusCalculating": {
+    "message": "Вычисление..."
+  },
+  "badgeStats": {
+    "message": "Закладок: $1 • Папок: $2",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • Безопасно и быстро"
+  },
+  "untitled": {
+    "message": "Без названия"
+  }
+}

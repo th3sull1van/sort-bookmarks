@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "بک مارک ترتیب کار"
+  },
+  "extDescription": {
+    "message": "اپنے کروم بُک مارکس اور فولڈرز کو نام، URL یا تاریخ کے لحاظ سے ترتیب دیں۔"
+  },
+  "appTitle": {
+    "message": "بک مارک ترتیب کار"
+  },
+  "appSubtitle": {
+    "message": "اپنے بُک مارکس اور فولڈرز کو منظم کریں"
+  },
+  "labelTargetFolder": {
+    "message": "کہاں ترتیب دیں:"
+  },
+  "optAllBookmarks": {
+    "message": "🌐 تمام بُک مارکس"
+  },
+  "optBookmarksBar": {
+    "message": "📌 بُک مارکس بار"
+  },
+  "optOtherBookmarks": {
+    "message": "📁 دیگر بُک مارکس"
+  },
+  "optMobileBookmarks": {
+    "message": "📱 موبائل بُک مارکس"
+  },
+  "labelSortBy": {
+    "message": "ترتیب کا معیار:"
+  },
+  "sortTitle": {
+    "message": "🔤 عنوان / نام"
+  },
+  "sortTitleDesc": {
+    "message": "حروف تہجی کے مطابق (A-Z)"
+  },
+  "sortUrl": {
+    "message": "🔗 URL / ویب سائٹ"
+  },
+  "sortUrlDesc": {
+    "message": "ڈومین کے لحاظ سے"
+  },
+  "sortDate": {
+    "message": "📅 شامل کرنے کی تاریخ"
+  },
+  "sortDateDesc": {
+    "message": "تخلیق کی تاریخ کے مطابق"
+  },
+  "labelDirection": {
+    "message": "سمت:"
+  },
+  "dirAsc": {
+    "message": "صعودی (A-Z / پرانا)"
+  },
+  "dirDesc": {
+    "message": "نزولی (Z-A / نیا)"
+  },
+  "labelFolderPosition": {
+    "message": "فولڈرز کی پوزیشن:"
+  },
+  "posTop": {
+    "message": "فولڈرز سب سے اوپر"
+  },
+  "posBottom": {
+    "message": "فولڈرز سب سے نیچے"
+  },
+  "posMixed": {
+    "message": "سب کو ملا دیں"
+  },
+  "optRecursive": {
+    "message": "ذیلی فولڈرز شامل کریں"
+  },
+  "optRecursiveDesc": {
+    "message": "تمام اندرونی سطحوں پر لاگو کریں"
+  },
+  "optAutoSort": {
+    "message": "ریئل ٹائم خودکار ترتیب"
+  },
+  "optAutoSortDesc": {
+    "message": "نیا بُک مارک شامل کرنے پر فولڈر خود بخود ترتیب دیں"
+  },
+  "btnSort": {
+    "message": "ابھی بُک مارکس ترتیب دیں"
+  },
+  "btnSorting": {
+    "message": "ترتیب دی جا رہی ہے..."
+  },
+  "statusProcessing": {
+    "message": "\"$1\" پر کام ہو رہا ہے...",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSuccess": {
+    "message": "کامیابی! $1 فولڈرز چیک کیے گئے اور $2 آئٹمز دوبارہ ترتیب دیے گئے۔",
+    "placeholders": {
+      "folders": {
+        "content": "$1"
+      },
+      "moved": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusAlreadySorted": {
+    "message": "سب تیار ہے! اس دائرہ کار کے بُک مارکس پہلے ہی ترتیب شدہ ہیں۔"
+  },
+  "statusCalculating": {
+    "message": "حساب لگایا جا رہا ہے..."
+  },
+  "badgeStats": {
+    "message": "$1 بُک مارکس • $2 فولڈرز",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "footerText": {
+    "message": "Manifest V3 • محفوظ اور تیز"
+  },
+  "untitled": {
+    "message": "بغیر عنوان"
+  }
+}

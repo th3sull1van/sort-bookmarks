@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background rounded rectangle -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bgGrad)" filter="url(#shadow)"/>
+
+  <!-- Bookmark Ribbon -->
+  <path d="M34 26 C34 22 37 20 41 20 L69 20 C73 20 76 22 76 26 L76 78 L55 62 L34 78 Z" fill="url(#ribbonGrad)"/>
+
+  <!-- Sort Lines & Arrows -->
+  <!-- Line 1: Long -->
+  <rect x="58" y="32" width="36" height="5" rx="2.5" fill="#ffffff"/>
+  <!-- Line 2: Medium -->
+  <rect x="58" y="44" width="26" height="5" rx="2.5" fill="#ffffff" opacity="0.9"/>
+  <!-- Line 3: Short -->
+  <rect x="58" y="56" width="16" height="5" rx="2.5" fill="#ffffff" opacity="0.8"/>
+
+  <!-- Sort Direction Indicator (Up/Down Arrow badge) -->
+  <circle cx="86" cy="86" r="22" fill="#0ea5e9" filter="url(#shadow)"/>
+  <path d="M80 82 L86 74 L92 82 M86 75 L86 98 M92 90 L86 98 L80 90" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
