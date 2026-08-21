@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const I18n = require('../scripts/i18n.js');
+const I18n = require('../src/lib/i18n.js');
 
 console.log('--- Testing Internationalization (i18n) Locale Files ---');
 
@@ -45,7 +45,7 @@ for (const lang of expectedLocales) {
 }
 
 // Test I18n helper function
-console.log('\n--- Testing Helper scripts/i18n.js ---');
+console.log('\n--- Testing Helper src/lib/i18n.js ---');
 const fallbackMsg = I18n.getMessage('non_existing_key', ['10', '5'], '$1 items and $2 folders');
 assert.strictEqual(fallbackMsg, '10 items and 5 folders', 'Fallback placeholder substitution must work correctly');
 

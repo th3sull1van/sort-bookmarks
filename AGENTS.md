@@ -20,7 +20,7 @@ When extending or modifying this codebase, **strictly preserve the following inv
 
 ### 2.1. Surgical Reordering with LIS (Longest Increasing Subsequence)
 - **Rule**: Never reorder bookmarks using naive sequential sweeps or greedy shifts that move elements unnecessarily.
-- **Implementation**: Every index realignment in [`scripts/sorter.js`](scripts/sorter.js) must use `computeOptimalMoves()` powered by Patience Sorting ($O(N \log N)$ in-memory).
+- **Implementation**: Every index realignment in [`src/lib/sorter.js`](src/lib/sorter.js) must use `computeOptimalMoves()` powered by Patience Sorting ($O(N \log N)$ in-memory).
 - **Rationale**: Each `chrome.bookmarks.move` call is an asynchronous IPC write operation directly modifying Chrome's profile disk file (`Bookmarks`). For a single item insertion at the top of a 100-item folder, the number of I/O operations must be **strictly 1** (a 98% to 99% I/O reduction compared to greedy shifting).
 
 ### 2.2. DSU (Decorate-Sort-Undecorate) Pattern & Pre-Compiled RegEx
@@ -33,7 +33,7 @@ When extending or modifying this codebase, **strictly preserve the following inv
 
 ### 2.3. Surgical Per-Folder Locking in Service Worker
 - **Rule**: Never use a coarse global boolean lock like `isInternalSorting = true` that ignores events from the entire browser.
-- **Implementation**: Maintain `activeSortingFolders` (`Set<string>`) in [`background.js`](background.js) to track strictly the IDs of folders currently being sorted.
+- **Implementation**: Maintain `activeSortingFolders` (`Set<string>`) in [`src/background/background.js`](src/background/background.js) to track strictly the IDs of folders currently being sorted.
 - **Rationale**: Ensures that user creation, renaming, or moving of bookmarks in other folders is never dropped or silenced while one folder is actively being sorted.
 
 ### 2.4. Cross-Context Coordination (Popup ↔ Service Worker)
@@ -67,7 +67,7 @@ When extending or modifying this codebase, **strictly preserve the following inv
 
 - The extension officially supports **20 languages**:
   `en`, `zh_CN`, `hi`, `es`, `fr`, `ar`, `bn`, `pt_BR`, `ru`, `ur`, `id`, `de`, `ja`, `mr`, `te`, `tr`, `ta`, `vi`, `ko`, `it`.
-- `ar` (Arabic) and `ur` (Urdu) are **RTL (Right-to-Left)**. All UI styles in [`popup/popup.css`](popup/popup.css) must have proper bidirectional rules (`[dir="rtl"]`).
+- `ar` (Arabic) and `ur` (Urdu) are **RTL (Right-to-Left)**. All UI styles in [`src/popup/popup.css`](src/popup/popup.css) must have proper bidirectional rules (`[dir="rtl"]`).
 - Any new translation key added to the interface must be registered across:
   1. [`scripts/build-locales.js`](scripts/build-locales.js)
   2. All 20 `_locales/*/messages.json` files (generated via `npm run build:locales`).
@@ -80,24 +80,45 @@ When extending or modifying this codebase, **strictly preserve the following inv
 ```
 sort-bookmarks/
 ├── _locales/                  # 20 language translation dictionaries
-├── background.js              # Service Worker (Auto-Sort & cross-context coordination)
-├── manifest.json              # Chrome Manifest V3 configuration
-├── popup/
-│   ├── popup.html            # Interface layout & accessibility
-│   ├── popup.css             # Theme styles, CSS variables & RTL rules
-│   └── popup.js              # UI controller, state sync & per-folder memory
-├── scripts/
-│   ├── i18n.js               # Internationalization & text direction helper
-│   ├── sorter.js             # Core algorithmic engine (DSU, LIS, Chrome API)
-│   ├── build-locales.js      # Locale generation script (20 languages)
-│   └── generate-png-icons.js # Zero-dependency PNG icon generator
+├── src/                       # Extension source code, one folder per context
+│   ├── background/
+│   │   └── background.js      # Service Worker (Auto-Sort & cross-context coordination)
+│   ├── lib/
+│   │   ├── i18n.js            # Internationalization & text direction helper
+│   │   └── sorter.js          # Core algorithmic engine (DSU, LIS, Chrome API)
+│   └── popup/
+│       ├── popup.html         # Interface layout & accessibility
+│       ├── popup.css          # Theme styles, CSS variables & RTL rules
+│       └── popup.js           # UI controller, state sync & per-folder memory
+├── scripts/                   # Build tooling (Node.js, not shipped)
+│   ├── build-locales.js       # Locale generation script (20 languages)
+│   └── generate-png-icons.js  # Zero-dependency PNG icon generator
+├── assets/icons/              # Icons in 16x16, 48x48, 128x128 & SVG
 ├── test/
-│   ├── test-sorter.js        # Unit tests for sorting engine (DSU, LIS, URLs)
-│   └── test-i18n.js          # Translation integrity validation tests
+│   ├── test-sorter.js         # Unit tests for sorting engine (DSU, LIS, URLs)
+│   └── test-i18n.js           # Translation integrity validation tests
+├── manifest.json              # Chrome Manifest V3 configuration
 ├── AGENTS.md                  # This engineering governance document (English)
 ├── README.md                  # Primary documentation (English)
 └── README.pt-BR.md            # Localized documentation (Portuguese)
 ```
+
+### 5.1. Directory Conventions
+
+- `manifest.json` and `_locales/` remain at the repo root (Chrome requirement for unpacked extensions).
+- `src/background|popup/` — runtime code organized by execution context; context-independent modules shared across contexts live in `src/lib/`.
+- `scripts/` — Node.js build tooling only. Runtime libraries must never live here nor be imported from extension pages; they belong in `src/lib/`.
+- `assets/icons/` — icons referenced by the manifest; regenerate PNGs with `npm run build:icons`.
+- `test/` — Node.js test suite (`npm test`).
+- Docs and metadata (`AGENTS.md`, `README*.md`, `LICENSE`, `package.json`) stay at the root.
+
+When adding or moving any file, update **every** reference class and re-verify before loading the extension:
+
+1. Paths in `manifest.json` (`service_worker`, `action.default_popup`, `icons`);
+2. Relative `<script src>` / `<link href>` inside `popup.html`;
+3. `importScripts()` in the Service Worker and `require()` paths in tests/build scripts.
+
+Then validate that every referenced path resolves on disk — syntax checks alone do not catch broken paths.
 
 ---
 
@@ -141,10 +162,10 @@ All commits in this repository must follow the **[Conventional Commits](https://
 - `style`: Formatting, whitespace, or lint fixes with zero logic changes.
 
 ### 7.3. Recommended Scopes
-- `sorter`: Changes in [`scripts/sorter.js`](scripts/sorter.js).
-- `background`: Changes in [`background.js`](background.js) (Service Worker / Auto-Sort).
-- `popup`: Changes in [`popup/`](popup/) (HTML, CSS, JS).
-- `i18n`: Changes in [`scripts/i18n.js`](scripts/i18n.js) or language handling.
+- `sorter`: Changes in [`src/lib/sorter.js`](src/lib/sorter.js).
+- `background`: Changes in [`src/background/background.js`](src/background/background.js) (Service Worker / Auto-Sort).
+- `popup`: Changes in [`src/popup/`](src/popup/) (HTML, CSS, JS).
+- `i18n`: Changes in [`src/lib/i18n.js`](src/lib/i18n.js) or language handling.
 - `locales`: Locale dictionary updates in `_locales/` or [`scripts/build-locales.js`](scripts/build-locales.js).
 - `manifest`: Changes in `manifest.json`.
 - `test`: Changes in [`test/`](test/).

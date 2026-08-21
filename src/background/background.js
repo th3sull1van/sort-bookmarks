@@ -2,7 +2,7 @@
  * background.js - Service Worker for real-time background bookmark Auto-Sort
  */
 
-importScripts('scripts/sorter.js');
+importScripts('../lib/sorter.js');
 
 let isManualSortingActive = false;
 const activeSortingFolders = new Set();

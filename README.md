@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="README.md"><b>English</b></a> •
-  <a href="README.pt-BR.md"><b>Português (Brasil)</b></a>
+  <a href="README_pt-BR.md"><b>Português (Brasil)</b></a>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/Vanilla_JS-Zero_Dependencies-f59e0b?style=for-the-badge&logo=javascript&logoColor=white" alt="Zero Dependencies">
 </p>
 
-<img src="icons/icon128.png" width="96" height="96" alt="Bookmark Sorter Icon">
+<img src="assets/icons/icon128.png" width="96" height="96" alt="Bookmark Sorter Icon">
 
 </div>
 
@@ -108,21 +108,25 @@ sort-bookmarks/
 │   ├── en/messages.json
 │   ├── pt_BR/messages.json
 │   └── ...
-├── background.js              # Service Worker (real-time Auto-Sort)
-├── manifest.json              # Chrome Manifest V3 configuration
-├── popup/
-│   ├── popup.html            # Modern popup interface
-│   ├── popup.css             # Responsive styling & RTL support
-│   └── popup.js              # UI interaction & per-folder settings
-├── scripts/
-│   ├── i18n.js               # Internationalization & RTL helper
-│   ├── sorter.js             # Core sorting algorithms & Chrome API
-│   ├── build-locales.js      # Locale builder script
-│   └── generate-png-icons.js # Zero-dependency PNG icon generator
-├── icons/                     # Icons in 16x16, 48x48, 128x128 & SVG
+├── src/                       # Extension source code, one folder per context
+│   ├── background/
+│   │   └── background.js      # Service Worker (real-time Auto-Sort)
+│   ├── lib/
+│   │   ├── i18n.js            # Internationalization & RTL helper
+│   │   └── sorter.js          # Core sorting algorithms & Chrome API
+│   └── popup/
+│       ├── popup.html         # Modern popup interface
+│       ├── popup.css          # Responsive styling & RTL support
+│       └── popup.js           # UI interaction & per-folder settings
+├── scripts/                   # Build tooling (Node.js, not shipped)
+│   ├── build-locales.js       # Locale builder script
+│   └── generate-png-icons.js  # Zero-dependency PNG icon generator
+├── assets/icons/              # Icons in 16x16, 48x48, 128x128 & SVG
 ├── test/
-│   ├── test-sorter.js        # Sorter unit tests (LIS, DSU, algorithms)
-│   └── test-i18n.js          # Locale validation tests
+│   ├── test-sorter.js         # Sorter unit tests (LIS, DSU, algorithms)
+│   └── test-i18n.js           # Locale validation tests
+├── manifest.json              # Chrome Manifest V3 configuration
+├── package.json               # NPM metadata (test & build scripts)
 ├── .gitignore
 ├── AGENTS.md                  # Engineering & architectural guidelines
 ├── LICENSE                    # MIT License

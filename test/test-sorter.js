@@ -1,6 +1,6 @@
 // test/test-sorter.js
 const assert = require('assert');
-const BookmarkSorter = require('../scripts/sorter.js');
+const BookmarkSorter = require('../src/lib/sorter.js');
 
 console.log('--- Testing BookmarkSorter Engine ---');
 

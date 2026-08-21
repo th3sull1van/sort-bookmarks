@@ -2,7 +2,7 @@
   "name": "sort-bookmarks-chrome-extension",
   "version": "1.0.0",
   "description": "Chrome Extension (Manifest V3) to organize and sort bookmarks and folders by name, URL, or date added with real-time Auto-Sort and i18n support in 20 languages.",
-  "main": "background.js",
+  "main": "src/background/background.js",
   "scripts": {
     "test": "node test/test-sorter.js && node test/test-i18n.js",
     "build:locales": "node scripts/build-locales.js",
@@ -17,6 +17,6 @@
     "i18n",
     "auto-sort"
   ],
-  "author": "",
+  "author": "th3sull1van",
   "license": "MIT"
 }

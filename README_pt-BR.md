@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="README.md"><b>English</b></a> •
-  <a href="README.pt-BR.md"><b>Português (Brasil)</b></a>
+  <a href="README_pt-BR.md"><b>Português (Brasil)</b></a>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/Vanilla_JS-Zero_Depend%C3%AAncias-f59e0b?style=for-the-badge&logo=javascript&logoColor=white" alt="Zero Dependências">
 </p>
 
-<img src="icons/icon128.png" width="96" height="96" alt="Ícone Organizador de Marcadores">
+<img src="assets/icons/icon128.png" width="96" height="96" alt="Ícone Organizador de Marcadores">
 
 </div>
 
@@ -108,21 +108,25 @@ sort-bookmarks/
 │   ├── en/messages.json
 │   ├── pt_BR/messages.json
 │   └── ...
-├── background.js              # Service Worker (Auto-Sort em tempo real)
-├── manifest.json              # Configuração Manifest V3
-├── popup/
-│   ├── popup.html            # Interface moderna do popup
-│   ├── popup.css             # Estilos responsivos e suporte a RTL
-│   └── popup.js              # Lógica de interface e salvamento por pasta
-├── scripts/
-│   ├── i18n.js               # Helper de internacionalização e detecção RTL
-│   ├── sorter.js             # Motor de algoritmos e Chrome API
-│   ├── build-locales.js      # Script construtor dos idiomas
-│   └── generate-png-icons.js # Gerador dos ícones PNG sem dependências
-├── icons/                     # Ícones em 16x16, 48x48, 128x128 e SVG
+├── src/                       # Código-fonte da extensão, uma pasta por contexto
+│   ├── background/
+│   │   └── background.js      # Service Worker (Auto-Sort em tempo real)
+│   ├── lib/
+│   │   ├── i18n.js            # Helper de internacionalização e detecção RTL
+│   │   └── sorter.js          # Motor de algoritmos e Chrome API
+│   └── popup/
+│       ├── popup.html         # Interface moderna do popup
+│       ├── popup.css          # Estilos responsivos e suporte a RTL
+│       └── popup.js           # Lógica de interface e salvamento por pasta
+├── scripts/                   # Ferramentas de build (Node.js, fora do pacote)
+│   ├── build-locales.js       # Script construtor dos idiomas
+│   └── generate-png-icons.js  # Gerador dos ícones PNG sem dependências
+├── assets/icons/              # Ícones em 16x16, 48x48, 128x128 e SVG
 ├── test/
-│   ├── test-sorter.js        # Testes unitários do motor de ordenação (LIS, DSU)
-│   └── test-i18n.js          # Testes de validação dos 20 idiomas
+│   ├── test-sorter.js         # Testes unitários do motor de ordenação (LIS, DSU)
+│   └── test-i18n.js           # Testes de validação dos 20 idiomas
+├── manifest.json              # Configuração Manifest V3
+├── package.json               # Metadados NPM (scripts de teste e build)
 ├── .gitignore
 ├── AGENTS.md                  # Diretrizes de governança e arquitetura
 ├── LICENSE                    # Licença MIT

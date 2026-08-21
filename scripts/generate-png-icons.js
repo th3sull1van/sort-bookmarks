@@ -163,7 +163,7 @@ function drawIconPixel(x, y, width, height) {
   return [r, g, b, a];
 }
 
-const iconsDir = path.join(__dirname, '..', 'icons');
+const iconsDir = path.join(__dirname, '..', 'assets', 'icons');
 if (!fs.existsSync(iconsDir)) {
   fs.mkdirSync(iconsDir, { recursive: true });
 }
