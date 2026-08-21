@@ -1,5 +1,5 @@
 /**
- * background.js - Service Worker para ordenação automática de favoritos em tempo real
+ * background.js - Service Worker for real-time background bookmark Auto-Sort
  */
 
 importScripts('scripts/sorter.js');
@@ -9,7 +9,7 @@ const activeSortingFolders = new Set();
 let pendingFolders = new Set();
 let debounceTimer = null;
 
-// Inicializa configurações padrão ao instalar
+// Initialize default settings upon extension install/update
 chrome.runtime.onInstalled.addListener(async () => {
   const data = await chrome.storage.local.get(['autoSortEnabled', 'sortBy', 'sortOrder', 'folderPosition', 'recursive', 'folderSettings']);
   const defaults = {};
@@ -26,7 +26,7 @@ chrome.runtime.onInstalled.addListener(async () => {
   }
 });
 
-// Listener de mensagens para coordenação entre Popup e Background (evita concorrência e race conditions)
+// Message listener for Popup <-> Background coordination (prevents race conditions during manual sort)
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message && message.action === 'BEGIN_MANUAL_SORT') {
     isManualSortingActive = true;
@@ -34,7 +34,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     pendingFolders.clear();
     sendResponse({ status: 'ok' });
   } else if (message && message.action === 'END_MANUAL_SORT') {
-    // Pequeno cooldown para descartar ecos de eventos onMoved residuais do Chrome
+    // Short cooldown to discard residual onMoved event echoes from Chrome API
     setTimeout(() => {
       isManualSortingActive = false;
     }, 100);
@@ -44,7 +44,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 /**
- * Agenda a ordenação da pasta especificada com debounce e proteção contra loops
+ * Schedules folder sorting with debounce and loop protection
  */
 function scheduleAutoSort(folderId) {
   if (!folderId || folderId === '0' || isManualSortingActive || activeSortingFolders.has(folderId)) {
@@ -63,7 +63,7 @@ function scheduleAutoSort(folderId) {
 }
 
 /**
- * Executa a ordenação nas pastas pendentes respeitando os critérios específicos de cada pasta
+ * Executes Auto-Sort on pending folders respecting per-folder preferences
  */
 async function executeAutoSort() {
   if (pendingFolders.size === 0 || isManualSortingActive) return;
@@ -98,37 +98,37 @@ async function executeAutoSort() {
       try {
         activeSortingFolders.add(fId);
 
-        // Usa configurações específicas da pasta se existirem, ou o padrão global
+        // Use specific folder settings if configured, fallback to global defaults
         const specific = folderSettings[fId] || folderSettings['all'] || globalOptions;
         const options = {
           sortBy: specific.sortBy || globalOptions.sortBy,
           sortOrder: specific.sortOrder || globalOptions.sortOrder,
           folderPosition: specific.folderPosition || globalOptions.folderPosition,
-          recursive: false // Na auto-ordenação cirúrgica, reordena apenas a pasta onde o item foi inserido
+          recursive: false // In real-time auto-sort, only reorder the exact folder where the item was created/moved
         };
 
         await BookmarkSorter.sortFolder(fId, options);
       } catch (err) {
-        console.warn(`[Auto-Sort] Não foi possível ordenar a pasta ${fId}:`, err);
+        console.warn(`[Auto-Sort] Could not sort folder ${fId}:`, err);
       } finally {
-        // Cooldown por pasta para descartar eventos onMoved locais assíncronos
+        // Per-folder cooldown to discard asynchronous local onMoved events
         setTimeout(() => {
           activeSortingFolders.delete(fId);
         }, 100);
       }
     }
   } catch (error) {
-    console.error('[Auto-Sort] Erro ao executar ordenação automática:', error);
+    console.error('[Auto-Sort] Error executing auto-sort:', error);
   }
 }
 
-// 1. Quando um novo favorito ou pasta é criado
+// 1. When a new bookmark or folder is created
 chrome.bookmarks.onCreated.addListener((id, bookmark) => {
   if (isManualSortingActive) return;
   scheduleAutoSort(bookmark.parentId);
 });
 
-// 2. Quando um favorito é renomeado ou tem a URL alterada
+// 2. When a bookmark title or URL is modified
 chrome.bookmarks.onChanged.addListener(async (id, changeInfo) => {
   if (isManualSortingActive) return;
   try {
@@ -137,11 +137,11 @@ chrome.bookmarks.onChanged.addListener(async (id, changeInfo) => {
       scheduleAutoSort(nodes[0].parentId);
     }
   } catch (e) {
-    // Ignora se o nó não for encontrado
+    // Ignore if node is not found
   }
 });
 
-// 3. Quando um favorito é movido para outra pasta
+// 3. When a bookmark is moved to another folder or index
 chrome.bookmarks.onMoved.addListener((id, moveInfo) => {
   if (isManualSortingActive) return;
   scheduleAutoSort(moveInfo.parentId);

@@ -17,8 +17,8 @@
           </svg>
         </div>
         <div>
-          <h1 data-i18n="appTitle">Organizador de Marcadores</h1>
-          <p class="subtitle" data-i18n="appSubtitle">Organize seus favoritos e pastas</p>
+          <h1 data-i18n="appTitle">Bookmark Sorter</h1>
+          <p class="subtitle" data-i18n="appSubtitle">Organize your bookmarks and folders</p>
         </div>
       </div>
     </header>
@@ -29,17 +29,17 @@
       <div class="form-group">
         <label for="targetFolder" class="form-label">
           <span class="label-icon">📂</span>
-          <span data-i18n="labelTargetFolder">Onde organizar:</span>
+          <span data-i18n="labelTargetFolder">Where to organize:</span>
         </label>
         <div class="select-wrapper">
           <select id="targetFolder" class="form-select">
-            <option value="all" data-i18n="optAllBookmarks">🌐 Todos os Marcadores</option>
-            <option value="1" data-i18n="optBookmarksBar">📌 Barra de favoritos</option>
-            <option value="2" data-i18n="optOtherBookmarks">📁 Outros favoritos</option>
+            <option value="all" data-i18n="optAllBookmarks">🌐 All Bookmarks</option>
+            <option value="1" data-i18n="optBookmarksBar">📌 Bookmarks Bar</option>
+            <option value="2" data-i18n="optOtherBookmarks">📁 Other Bookmarks</option>
           </select>
         </div>
         <div id="scopeInfo" class="scope-info">
-          <span id="scopeStats" class="badge" data-i18n="statusCalculating">Calculando...</span>
+          <span id="scopeStats" class="badge" data-i18n="statusCalculating">Calculating...</span>
         </div>
       </div>
 
@@ -47,28 +47,28 @@
       <div class="form-group">
         <label class="form-label">
           <span class="label-icon">🎯</span>
-          <span data-i18n="labelSortBy">Critério de ordenação:</span>
+          <span data-i18n="labelSortBy">Sort criteria:</span>
         </label>
         <div class="radio-grid">
           <label class="radio-card">
             <input type="radio" name="sortBy" value="title" checked>
             <div class="card-content">
-              <span class="card-title" data-i18n="sortTitle">🔤 Título / Nome</span>
-              <span class="card-desc" data-i18n="sortTitleDesc">Ordem alfabética (A-Z)</span>
+              <span class="card-title" data-i18n="sortTitle">🔤 Title / Name</span>
+              <span class="card-desc" data-i18n="sortTitleDesc">Alphabetical (A-Z)</span>
             </div>
           </label>
           <label class="radio-card">
             <input type="radio" name="sortBy" value="url">
             <div class="card-content">
               <span class="card-title" data-i18n="sortUrl">🔗 URL / Site</span>
-              <span class="card-desc" data-i18n="sortUrlDesc">Agrupar por domínio</span>
+              <span class="card-desc" data-i18n="sortUrlDesc">Group by domain</span>
             </div>
           </label>
           <label class="radio-card">
             <input type="radio" name="sortBy" value="dateAdded">
             <div class="card-content">
-              <span class="card-title" data-i18n="sortDate">📅 Data de Adição</span>
-              <span class="card-desc" data-i18n="sortDateDesc">Por data de criação</span>
+              <span class="card-title" data-i18n="sortDate">📅 Date Added</span>
+              <span class="card-desc" data-i18n="sortDateDesc">By creation date</span>
             </div>
           </label>
         </div>
@@ -80,11 +80,11 @@
         <div class="form-group">
           <label for="sortOrder" class="form-label">
             <span class="label-icon">↕️</span>
-            <span data-i18n="labelDirection">Direção:</span>
+            <span data-i18n="labelDirection">Direction:</span>
           </label>
           <select id="sortOrder" class="form-select">
-            <option value="asc" data-i18n="dirAsc">Crescente (A-Z / Antigo)</option>
-            <option value="desc" data-i18n="dirDesc">Decrescente (Z-A / Recente)</option>
+            <option value="asc" data-i18n="dirAsc">Ascending (A-Z / Oldest)</option>
+            <option value="desc" data-i18n="dirDesc">Descending (Z-A / Newest)</option>
           </select>
         </div>
 
@@ -92,12 +92,12 @@
         <div class="form-group">
           <label for="folderPosition" class="form-label">
             <span class="label-icon">📁</span>
-            <span data-i18n="labelFolderPosition">Posição das Pastas:</span>
+            <span data-i18n="labelFolderPosition">Folder Position:</span>
           </label>
           <select id="folderPosition" class="form-select">
-            <option value="top" data-i18n="posTop">Pastas no topo</option>
-            <option value="bottom" data-i18n="posBottom">Pastas no final</option>
-            <option value="mixed" data-i18n="posMixed">Misturar tudo</option>
+            <option value="top" data-i18n="posTop">Folders on top</option>
+            <option value="bottom" data-i18n="posBottom">Folders at bottom</option>
+            <option value="mixed" data-i18n="posMixed">Mix folders and links</option>
           </select>
         </div>
       </div>
@@ -108,8 +108,8 @@
           <input type="checkbox" id="recursive" checked>
           <span class="checkbox-custom"></span>
           <span class="checkbox-text">
-            <strong data-i18n="optRecursive">Incluir subpastas</strong>
-            <small data-i18n="optRecursiveDesc">Aplica a ordenação a todos os níveis internos</small>
+            <strong data-i18n="optRecursive">Include subfolders</strong>
+            <small data-i18n="optRecursiveDesc">Apply sort to all nested levels</small>
           </span>
         </label>
       </div>
@@ -120,9 +120,9 @@
           <div class="switch-info">
             <span class="switch-title">
               <span class="switch-icon">⚡</span>
-              <strong data-i18n="optAutoSort">Ordenação Automática</strong>
+              <strong data-i18n="optAutoSort">Automatic Sorting</strong>
             </span>
-            <small data-i18n="optAutoSortDesc">Organiza a pasta automaticamente ao adicionar um novo favorito</small>
+            <small data-i18n="optAutoSortDesc">Automatically sort folder when bookmarks are added</small>
           </div>
           <div class="toggle-switch">
             <input type="checkbox" id="autoSortEnabled">
@@ -136,12 +136,12 @@
         <div class="progress-bar-bg">
           <div id="progressBar" class="progress-bar-fill"></div>
         </div>
-        <div id="statusText" class="status-text" data-i18n="btnSorting">Processando...</div>
+        <div id="statusText" class="status-text" data-i18n="btnSorting">Sorting...</div>
       </div>
 
       <div id="resultBox" class="result-box hidden">
         <div class="result-icon" id="resultIcon">✅</div>
-        <div class="result-message" id="resultMessage">Favoritos organizados com sucesso!</div>
+        <div class="result-message" id="resultMessage">Bookmarks organized successfully!</div>
       </div>
 
       <!-- Action Button -->
@@ -151,7 +151,7 @@
             <path d="M3 6h18M6 12h12M9 18h6" />
           </svg>
         </span>
-        <span id="btnText" data-i18n="btnSort">Organizar Marcadores Agora</span>
+        <span id="btnText" data-i18n="btnSort">Sort Bookmarks Now</span>
       </button>
     </main>
   </div>

@@ -1,9 +1,9 @@
 /**
- * popup.js - Controle da interface da extensão de ordenação de favoritos com suporte a i18n, auto-sort e salvamento por pasta
+ * popup.js - UI Controller for bookmark sorter extension with i18n, auto-sort, and per-folder memory
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // 1. Aplica traduções da interface
+  // 1. Apply UI translations
   if (typeof I18n !== 'undefined') {
     I18n.applyI18nToPage();
   }
@@ -25,16 +25,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   let folderSettings = {};
   let savedFolderId = 'all';
 
-  // 2. Carrega opções salvas no storage
+  // 2. Load saved options from storage
   await loadSavedSettings();
 
-  // 3. Carrega lista de pastas dos favoritos
+  // 3. Populate folders dropdown
   await populateFolders();
 
-  // 4. Aplica configurações da pasta atualmente selecionada
+  // 4. Apply saved settings for currently selected folder
   applyFolderSettings(targetFolderSelect.value);
 
-  // 5. Atualiza contagem inicial do escopo
+  // 5. Update initial scope item counts
   await updateScopeInfo();
 
   // Event Listeners
@@ -61,13 +61,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     radio.addEventListener('change', saveCurrentSettings);
   });
 
-  // Botão principal de ordenação
+  // Main sort action button
   btnSort.addEventListener('click', async () => {
     await handleSort();
   });
 
   /**
-   * Preenche o select de pastas com hierarquia visual e nomes traduzidos
+   * Populates the folder select dropdown with visual hierarchy and localized names
    */
   async function populateFolders() {
     try {
@@ -77,12 +77,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const folders = await BookmarkSorter.getFoldersList();
       
-      // Limpa e reinsere opções básicas
+      // Clear and re-populate options
       targetFolderSelect.innerHTML = '';
 
       const allOpt = document.createElement('option');
       allOpt.value = 'all';
-      allOpt.textContent = I18n.getMessage('optAllBookmarks', null, '🌐 Todos os Marcadores');
+      allOpt.textContent = I18n.getMessage('optAllBookmarks', null, '🌐 All Bookmarks');
       targetFolderSelect.appendChild(allOpt);
 
       folders.forEach(folder => {
@@ -106,17 +106,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         targetFolderSelect.appendChild(opt);
       });
 
-      // Restaura seleção anterior se existir
+      // Restore previous folder selection if valid
       if (savedFolderId) {
         targetFolderSelect.value = savedFolderId;
       }
     } catch (err) {
-      console.error('Erro ao listar pastas:', err);
+      console.error('Error populating folders list:', err);
     }
   }
 
   /**
-   * Carrega configurações salvas do chrome.storage.local
+   * Loads saved settings from chrome.storage.local
    */
   async function loadSavedSettings() {
     try {
@@ -142,12 +142,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         autoSortCheckbox.checked = data.autoSortEnabled;
       }
     } catch (e) {
-      console.warn('Não foi possível carregar configurações:', e);
+      console.warn('Could not load saved settings:', e);
     }
   }
 
   /**
-   * Aplica na interface os critérios salvos para uma pasta específica
+   * Applies configured sort criteria for a specific folder to the UI
    */
   function applyFolderSettings(folderId) {
     const settings = folderSettings[folderId] || folderSettings['all'] || {
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   /**
-   * Salva as configurações atuais tanto globalmente quanto para a pasta selecionada
+   * Saves current UI settings both globally and for the selected folder
    */
   async function saveCurrentSettings() {
     try {
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const recursive = recursiveCheckbox.checked;
       const autoSortEnabled = autoSortCheckbox ? autoSortCheckbox.checked : false;
 
-      // Salva para a pasta específica
+      // Save for specific folder
       folderSettings[currentFolderId] = {
         sortBy,
         sortOrder,
@@ -199,30 +199,30 @@ document.addEventListener('DOMContentLoaded', async () => {
         folderSettings
       });
     } catch (e) {
-      console.warn('Não foi possível salvar configurações:', e);
+      console.warn('Could not save settings:', e);
     }
   }
 
   /**
-   * Atualiza o badge com o total de itens no escopo selecionado
+   * Updates scope item and folder count badge
    */
   async function updateScopeInfo() {
     try {
       const targetId = targetFolderSelect.value;
       const recursive = recursiveCheckbox.checked;
 
-      scopeStats.textContent = I18n.getMessage('statusCalculating', null, 'Calculando...');
+      scopeStats.textContent = I18n.getMessage('statusCalculating', null, 'Calculating...');
       const { folders, bookmarks } = await BookmarkSorter.countScopeItems(targetId, recursive);
       
-      const statsText = I18n.getMessage('badgeStats', [String(bookmarks), String(folders)], `${bookmarks} favoritos • ${folders} pastas`);
+      const statsText = I18n.getMessage('badgeStats', [String(bookmarks), String(folders)], `${bookmarks} bookmarks • ${folders} folders`);
       scopeStats.textContent = statsText;
     } catch (e) {
-      scopeStats.textContent = I18n.getMessage('appTitle', null, 'Pronto');
+      scopeStats.textContent = I18n.getMessage('appTitle', null, 'Ready');
     }
   }
 
   /**
-   * Executa a ordenação completa com atualizações de UI
+   * Executes full bookmark sort with UI progress feedback
    */
   async function handleSort() {
     const targetId = targetFolderSelect.value;
@@ -231,18 +231,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     const folderPosition = folderPositionSelect.value;
     const recursive = recursiveCheckbox.checked;
 
-    // Bloqueia interface durante execução
+    // Lock UI during sorting
     btnSort.disabled = true;
-    btnText.textContent = I18n.getMessage('btnSorting', null, 'Organizando...');
+    btnText.textContent = I18n.getMessage('btnSorting', null, 'Sorting...');
     resultBox.classList.add('hidden');
     progressContainer.classList.remove('hidden');
 
-    // Notifica o Background Service Worker para pausar auto-sort e evitar concorrência
+    // Notify Background Service Worker to pause auto-sort and prevent concurrent race conditions
     if (typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.sendMessage === 'function') {
       try {
         await chrome.runtime.sendMessage({ action: 'BEGIN_MANUAL_SORT' });
       } catch (e) {
-        // Background pode estar inativo, ignora
+        // Background worker might be idle/inactive
       }
     }
 
@@ -262,34 +262,34 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
       );
 
-      // Feedback de Sucesso
+      // Display success feedback
       resultBox.classList.remove('hidden');
       resultIcon.textContent = '🎉';
       
       if (stats.moved > 0) {
-        resultMessage.textContent = I18n.getMessage('statusSuccess', [String(stats.foldersSorted), String(stats.moved)], `Sucesso! ${stats.foldersSorted} pasta(s) e ${stats.moved} item(ns) reorganizados.`);
+        resultMessage.textContent = I18n.getMessage('statusSuccess', [String(stats.foldersSorted), String(stats.moved)], `Success! ${stats.foldersSorted} folder(s) and ${stats.moved} item(s) reorganized.`);
       } else {
-        resultMessage.textContent = I18n.getMessage('statusAlreadySorted', null, 'Tudo certo! Os favoritos deste escopo já estavam perfeitamente ordenados.');
+        resultMessage.textContent = I18n.getMessage('statusAlreadySorted', null, 'All set! The bookmarks in this scope are already perfectly sorted.');
       }
 
       await updateScopeInfo();
     } catch (error) {
-      console.error('Erro durante a ordenação:', error);
+      console.error('Error during sort:', error);
       resultBox.classList.remove('hidden');
       resultIcon.textContent = '⚠️';
-      resultMessage.textContent = error.message || 'Erro ao ordenar.';
+      resultMessage.textContent = error.message || 'Error sorting bookmarks.';
     } finally {
-      // Reativa o auto-sort no Background
+      // Re-enable auto-sort in Background Service Worker
       if (typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.sendMessage === 'function') {
         try {
           await chrome.runtime.sendMessage({ action: 'END_MANUAL_SORT' });
         } catch (e) {
-          // Ignora
+          // Ignore
         }
       }
 
       btnSort.disabled = false;
-      btnText.textContent = I18n.getMessage('btnSort', null, 'Organizar Marcadores Agora');
+      btnText.textContent = I18n.getMessage('btnSort', null, 'Sort Bookmarks Now');
       progressContainer.classList.add('hidden');
     }
   }

@@ -1,5 +1,6 @@
 /**
- * BookmarkSorter - Motor de ordenação de favoritos para Google Chrome (Manifest V3)
+ * BookmarkSorter - High-performance bookmark sorting engine for Google Chrome (Manifest V3)
+ * Features Longest Increasing Subsequence (LIS) minimal move planning and DSU pattern.
  */
 
 (function (root, factory) {
@@ -11,7 +12,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // Usar idioma da interface do Chrome se disponível
+  // Use Chrome interface language if available
   const uiLang = (typeof chrome !== 'undefined' && chrome.i18n && typeof chrome.i18n.getUILanguage === 'function')
     ? chrome.i18n.getUILanguage()
     : undefined;
@@ -22,11 +23,11 @@
     ignorePunctuation: false
   });
 
-  // Expressão regular pré-compilada para extração rápida de host e caminho sem instanciar new URL()
+  // Pre-compiled regular expression for fast host and path extraction without instantiating new URL()
   const URL_CLEAN_REGEX = /^(?:[a-z0-9+.-]+:\/\/)?(?:www\.)?([^\/?#]+)(.*)$/i;
 
   /**
-   * Limpa a URL para ordenação natural (remove protocolo e www para agrupar por domínio)
+   * Cleans URL string for natural domain-grouped sorting (removes scheme and www prefix)
    */
   function cleanUrlForSort(urlStr) {
     if (!urlStr) return '';
@@ -38,7 +39,7 @@
   }
 
   /**
-   * Compara dois nós de favoritos baseado nas opções fornecidas.
+   * Compares two bookmark nodes based on provided sort options (for direct calls and tests).
    */
   function compareBookmarks(a, b, options = {}) {
     const {
@@ -50,7 +51,7 @@
     const isAFolder = !a.url;
     const isBFolder = !b.url;
 
-    // Se ambos forem tipos diferentes e folderPosition for 'top' ou 'bottom'
+    // Handle folder placement priorities
     if (folderPosition === 'top') {
       if (isAFolder && !isBFolder) return -1;
       if (!isAFolder && isBFolder) return 1;
@@ -66,7 +67,7 @@
       const titleB = (b.title || '').trim();
       comparison = collator.compare(titleA, titleB);
     } else if (sortBy === 'url') {
-      // Se um dos dois for pasta, ordena por título
+      // If one of the items is a folder, compare by title
       if (isAFolder || isBFolder) {
         const titleA = (a.title || '').trim();
         const titleB = (b.title || '').trim();
@@ -82,7 +83,7 @@
       comparison = dateA - dateB;
     }
 
-    // Se o critério principal der empate, desempata por título
+    // Tie-break with title if primary criteria results in equality
     if (comparison === 0 && sortBy !== 'title') {
       const titleA = (a.title || '').trim();
       const titleB = (b.title || '').trim();
@@ -93,8 +94,8 @@
   }
 
   /**
-   * Ordena uma lista de nós em memória utilizando DSU (Decorate-Sort-Undecorate)
-   * Pré-calcula chaves em O(N) para evitar parsing repetido em loops de comparação.
+   * Sorts a list of nodes in-memory using Decorate-Sort-Undecorate (DSU) pattern.
+   * Precomputes normalized comparison keys in O(N) to eliminate repeated parsing overhead.
    */
   function sortNodeList(nodes, options = {}) {
     if (!nodes || nodes.length <= 1) return [...(nodes || [])];
@@ -107,7 +108,7 @@
 
     const isDesc = sortOrder === 'desc';
 
-    // 1. Decorate: Pré-computa chaves de ordenação em um único passo O(N)
+    // 1. Decorate: Precompute sort keys in a single O(N) pass
     const decorated = nodes.map(node => {
       const isFolder = !node.url;
       let typePriority = 0;
@@ -136,7 +137,7 @@
       };
     });
 
-    // 2. Sort: Comparador otimizado sobre chaves pré-calculadas
+    // 2. Sort: Fast comparator over precomputed primitive keys
     decorated.sort((a, b) => {
       if (a.typePriority !== b.typePriority) {
         return a.typePriority - b.typePriority;
@@ -156,12 +157,12 @@
       return isDesc ? -cmp : cmp;
     });
 
-    // 3. Undecorate: Retorna os nós ordenados
+    // 3. Undecorate: Extract original nodes in sorted order
     return decorated.map(d => d.node);
   }
 
   /**
-   * Obtém a lista de todas as pastas em formato de árvore/lista com indentação para seleção.
+   * Retrieves the full list of folders in tree/list hierarchy with indentation for selection UI.
    */
   async function getFoldersList() {
     if (typeof chrome === 'undefined' || !chrome.bookmarks) {
@@ -177,19 +178,19 @@
         if (isFolder) {
           let title = node.title;
           if (node.id === '1') {
-            title = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('optBookmarksBar')) || 'Barra de favoritos';
+            title = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('optBookmarksBar')) || 'Bookmarks Bar';
             title = title.replace(/^📌\s*/, '');
           } else if (node.id === '2') {
-            title = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('optOtherBookmarks')) || 'Outros favoritos';
+            title = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('optOtherBookmarks')) || 'Other Bookmarks';
             title = title.replace(/^📁\s*/, '');
           } else if (node.id === '3') {
-            title = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('optMobileBookmarks')) || 'Favoritos móveis';
+            title = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('optMobileBookmarks')) || 'Mobile Bookmarks';
             title = title.replace(/^📱\s*/, '');
           }
 
           folderList.push({
             id: node.id,
-            title: title || (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('untitled')) || 'Sem título',
+            title: title || (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('untitled')) || 'Untitled',
             depth: depth,
             childFolderCount: (node.children || []).filter(c => !c.url).length,
             childBookmarkCount: (node.children || []).filter(c => !!c.url).length
@@ -212,7 +213,7 @@
   }
 
   /**
-   * Conta o total de pastas e favoritos no escopo selecionado.
+   * Counts the total number of folders and bookmarks within the selected scope.
    */
   async function countScopeItems(targetId = 'all', recursive = true) {
     if (typeof chrome === 'undefined' || !chrome.bookmarks) {
@@ -253,8 +254,8 @@
   }
 
   /**
-   * Calcula o menor conjunto de operações `move` necessárias para reordenar a lista,
-   * preservando a Longest Increasing Subsequence (LIS) de itens já alinhados.
+   * Computes the minimal sequence of `move` operations to reorder the list,
+   * preserving the Longest Increasing Subsequence (LIS) of already ordered items.
    */
   function computeOptimalMoves(currentIds, targetIds) {
     const n = targetIds.length;
@@ -267,7 +268,7 @@
 
     const seq = currentIds.map(id => targetPos.get(id));
 
-    // LIS via Patience Sorting em O(N log N)
+    // LIS calculation via Patience Sorting in O(N log N)
     const tails = [];
     const tailIndices = [];
     const prev = new Array(n).fill(-1);
@@ -295,7 +296,7 @@
     const simulatedIds = [...currentIds];
     const moves = [];
 
-    // Passo 1: Move apenas itens fora da LIS para o destino correto
+    // Step 1: Move items not in the LIS directly to their target indices
     for (let i = 0; i < targetIds.length; i++) {
       const targetId = targetIds[i];
       if (simulatedIds[i] !== targetId && !lisSet.has(targetId)) {
@@ -308,7 +309,7 @@
       }
     }
 
-    // Passo 2: Varredura de segurança para qualquer deslocamento residual
+    // Step 2: Final sweep for any remaining positional drifts
     for (let i = 0; i < targetIds.length; i++) {
       const targetId = targetIds[i];
       if (simulatedIds[i] !== targetId) {
@@ -325,8 +326,8 @@
   }
 
   /**
-   * Executa a ordenação em uma pasta específica do Chrome Bookmarks.
-   * Minimiza chamadas de API aplicando algoritmo de menor movimentação (LIS).
+   * Executes bookmark sorting within a specific Chrome bookmark folder.
+   * Minimizes Chrome API calls using LIS minimal move planning.
    */
   async function sortFolder(folderId, options, stats = { moved: 0, foldersSorted: 0 }) {
     if (typeof chrome === 'undefined' || !chrome.bookmarks) {
@@ -368,7 +369,7 @@
   }
 
   /**
-   * Ponto de entrada principal para ordenação com feedback de progresso.
+   * Primary entry point for bookmark sorting with progress callback support.
    */
   async function sortBookmarks(options = {}, onProgress = null) {
     const {
@@ -404,15 +405,15 @@
     }
 
     if (onProgress) {
-      const msg = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('btnSorting')) || 'Iniciando ordenação...';
+      const msg = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('btnSorting')) || 'Starting sort...';
       onProgress({ status: 'started', message: msg });
     }
 
     for (const folder of targetFolders) {
       if (!folder.url) {
         if (onProgress) {
-          const folderName = folder.title || 'Pasta';
-          const msg = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('statusProcessing', [folderName])) || `Organizando "${folderName}"...`;
+          const folderName = folder.title || 'Folder';
+          const msg = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('statusProcessing', [folderName])) || `Organizing "${folderName}"...`;
           onProgress({
             status: 'processing',
             currentFolder: folderName,
@@ -427,10 +428,10 @@
       let msg = '';
       if (stats.moved > 0) {
         msg = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('statusSuccess', [String(stats.foldersSorted), String(stats.moved)])) ||
-          `Concluído! ${stats.foldersSorted} pasta(s) verificadas e ${stats.moved} item(ns) reorganizados.`;
+          `Completed! ${stats.foldersSorted} folder(s) checked and ${stats.moved} item(s) reorganized.`;
       } else {
         msg = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('statusAlreadySorted')) ||
-          'Tudo certo! Os favoritos deste escopo já estavam perfeitamente ordenados.';
+          'All set! The bookmarks in this scope are already perfectly sorted.';
       }
 
       onProgress({

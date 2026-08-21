@@ -1,5 +1,5 @@
 // scripts/generate-png-icons.js
-// Gera ícones PNG válidos (16x16, 48x48, 128x128) usando apenas a biblioteca padrão do Node.js (zlib e fs).
+// Generates valid PNG extension icons (16x16, 48x48, 128x128) using Node.js standard modules (zlib, fs).
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -172,5 +172,5 @@ if (!fs.existsSync(iconsDir)) {
   const pngBuffer = createPng(size, size, drawIconPixel);
   const outPath = path.join(iconsDir, `icon${size}.png`);
   fs.writeFileSync(outPath, pngBuffer);
-  console.log(`Ícone gerado: ${outPath} (${size}x${size})`);
+  console.log(`Generated icon: ${outPath} (${size}x${size})`);
 });

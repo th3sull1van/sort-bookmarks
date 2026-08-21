@@ -1,5 +1,5 @@
 // scripts/build-locales.js
-// Gera as mensagens de i18n nos 20 idiomas mais falados do mundo.
+// Generates i18n message dictionaries across 20 global languages.
 const fs = require('fs');
 const path = require('path');
 
@@ -1002,4 +1002,4 @@ for (const [lang, msgs] of Object.entries(locales)) {
   count++;
 }
 
-console.log(`Gerados ${count} arquivos de idiomas em _locales/ com sucesso!`);
+console.log(`Generated ${count} locale dictionary files in _locales/ successfully!`);

@@ -1,5 +1,5 @@
 /**
- * i18n.js - Helper de Internacionalização para a Extensão de Marcadores
+ * i18n.js - Internationalization & text direction helper for Bookmark Sorter Extension
  */
 
 (function (root, factory) {
@@ -12,10 +12,10 @@
   'use strict';
 
   /**
-   * Obtém uma mensagem traduzida pelo chrome.i18n
-   * @param {string} key - Chave da mensagem
-   * @param {Array|string} [substitutions] - Substituições para $1, $2, etc.
-   * @param {string} [fallback] - Texto padrão caso não encontre
+   * Retrieves a localized message from chrome.i18n with placeholder substitution support
+   * @param {string} key - Message key identifier
+   * @param {Array|string} [substitutions] - Values for $1, $2, etc.
+   * @param {string} [fallback] - Fallback text if message key is not found
    * @returns {string}
    */
   function getMessage(key, substitutions = null, fallback = '') {
@@ -24,7 +24,7 @@
       if (msg) return msg;
     }
     
-    // Substituição manual simples caso não esteja rodando sob chrome.i18n
+    // Simple manual placeholder replacement when running outside chrome.i18n context
     let result = fallback || key;
     if (substitutions && typeof result === 'string') {
       const subs = Array.isArray(substitutions) ? substitutions : [substitutions];
@@ -36,12 +36,12 @@
   }
 
   /**
-   * Aplica traduções automaticamente a todos os elementos com data-i18n no DOM
+   * Automatically applies translations and text direction (LTR/RTL) to DOM elements
    */
   function applyI18nToPage() {
     if (typeof document === 'undefined') return;
 
-    // Detecta e aplica direção do texto (LTR ou RTL)
+    // Detect and apply text direction (LTR or RTL)
     if (typeof chrome !== 'undefined' && chrome.i18n) {
       const bidiDir = chrome.i18n.getMessage('@@bidi_dir');
       if (bidiDir) {
@@ -54,7 +54,7 @@
       }
     }
 
-    // Traduz texto, title e placeholder em uma única passagem pelo DOM
+    // Translate text content, title attributes, and placeholders in a single DOM pass
     document.querySelectorAll('[data-i18n], [data-i18n-title], [data-i18n-placeholder]').forEach(el => {
       const textKey = el.getAttribute('data-i18n');
       if (textKey) {

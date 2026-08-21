@@ -4,7 +4,7 @@ const path = require('path');
 const assert = require('assert');
 const I18n = require('../scripts/i18n.js');
 
-console.log('--- Testando arquivos de Internacionalização (i18n) ---');
+console.log('--- Testing Internationalization (i18n) Locale Files ---');
 
 const localesDir = path.join(__dirname, '..', '_locales');
 const expectedLocales = [
@@ -14,40 +14,40 @@ const expectedLocales = [
   'tr', 'ta', 'vi', 'ko', 'it'
 ];
 
-assert.strictEqual(expectedLocales.length, 20, 'Devem existir 20 idiomas');
+assert.strictEqual(expectedLocales.length, 20, 'There must be exactly 20 supported locales');
 
-// Chaves de referência a partir do idioma 'en'
+// Reference keys derived from default 'en' locale
 const enPath = path.join(localesDir, 'en', 'messages.json');
 const enMessages = JSON.parse(fs.readFileSync(enPath, 'utf-8'));
 const requiredKeys = Object.keys(enMessages);
 
-console.log(`Chaves requeridas (${requiredKeys.length}):`, requiredKeys.join(', '));
+console.log(`Required translation keys (${requiredKeys.length}):`, requiredKeys.join(', '));
 
 for (const lang of expectedLocales) {
   const langPath = path.join(localesDir, lang, 'messages.json');
-  assert(fs.existsSync(langPath), `Arquivo para o idioma ${lang} não foi encontrado.`);
+  assert(fs.existsSync(langPath), `Locale dictionary for ${lang} was not found.`);
 
   const content = fs.readFileSync(langPath, 'utf-8');
   let parsed;
   try {
     parsed = JSON.parse(content);
   } catch (err) {
-    assert.fail(`Erro ao fazer parse do JSON para o idioma ${lang}: ${err.message}`);
+    assert.fail(`Failed to parse JSON for locale ${lang}: ${err.message}`);
   }
 
   for (const key of requiredKeys) {
-    assert(parsed[key], `Idioma "${lang}" está faltando a chave "${key}"`);
-    assert(typeof parsed[key].message === 'string', `Idioma "${lang}" chave "${key}" deve conter campo "message"`);
-    assert(parsed[key].message.length > 0, `Idioma "${lang}" chave "${key}" tem mensagem vazia`);
+    assert(parsed[key], `Locale "${lang}" is missing key "${key}"`);
+    assert(typeof parsed[key].message === 'string', `Locale "${lang}" key "${key}" must have a "message" string property`);
+    assert(parsed[key].message.length > 0, `Locale "${lang}" key "${key}" has an empty message`);
   }
 
-  console.log(`✅ [${lang}] validado com sucesso com ${Object.keys(parsed).length} chaves.`);
+  console.log(`✅ [${lang}] validated successfully with ${Object.keys(parsed).length} keys.`);
 }
 
-// Teste do helper I18n
-console.log('\n--- Testando Helper scripts/i18n.js ---');
-const fallbackMsg = I18n.getMessage('non_existing_key', ['10', '5'], '$1 itens e $2 pastas');
-assert.strictEqual(fallbackMsg, '10 itens e 5 pastas', 'Substituição no fallback deve funcionar');
+// Test I18n helper function
+console.log('\n--- Testing Helper scripts/i18n.js ---');
+const fallbackMsg = I18n.getMessage('non_existing_key', ['10', '5'], '$1 items and $2 folders');
+assert.strictEqual(fallbackMsg, '10 items and 5 folders', 'Fallback placeholder substitution must work correctly');
 
-console.log('✅ I18n helper fallback validado com sucesso!');
-console.log('\n🎉 Todos os testes de i18n passaram com sucesso!');
+console.log('✅ I18n helper fallback validated successfully!');
+console.log('\n🎉 All internationalization (i18n) tests passed successfully!');

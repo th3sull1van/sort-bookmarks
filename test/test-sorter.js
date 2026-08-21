@@ -2,9 +2,9 @@
 const assert = require('assert');
 const BookmarkSorter = require('../scripts/sorter.js');
 
-console.log('--- Testando BookmarkSorter ---');
+console.log('--- Testing BookmarkSorter Engine ---');
 
-// 1. Teste de ordenação por Título (A-Z) com suporte a acentos e números
+// 1. Sort by Title (A-Z) with accents and numeric support
 const itemsTitle = [
   { id: '1', title: 'Zebra', url: 'https://zebra.com' },
   { id: '2', title: 'Árvore', url: 'https://arvore.com' },
@@ -20,20 +20,20 @@ const sortedTitleAsc = BookmarkSorter.sortNodeList(itemsTitle, {
 });
 
 const titlesAsc = sortedTitleAsc.map(i => i.title);
-console.log('Ordenação por Título (ASC):', titlesAsc);
+console.log('Sort by Title (ASC):', titlesAsc);
 assert.deepStrictEqual(titlesAsc, ['Abacaxi', 'Árvore', 'Item 2', 'Item 10', 'Zebra']);
 
-// 2. Teste de ordenação por Título (Z-A)
+// 2. Sort by Title (Z-A)
 const sortedTitleDesc = BookmarkSorter.sortNodeList(itemsTitle, {
   sortBy: 'title',
   sortOrder: 'desc',
   folderPosition: 'top'
 });
 const titlesDesc = sortedTitleDesc.map(i => i.title);
-console.log('Ordenação por Título (DESC):', titlesDesc);
+console.log('Sort by Title (DESC):', titlesDesc);
 assert.deepStrictEqual(titlesDesc, ['Zebra', 'Item 10', 'Item 2', 'Árvore', 'Abacaxi']);
 
-// 3. Teste de ordenação por URL
+// 3. Sort by URL
 const itemsUrl = [
   { id: '1', title: 'Yahoo', url: 'https://www.yahoo.com/news' },
   { id: '2', title: 'Apple', url: 'https://apple.com/mac' },
@@ -47,14 +47,14 @@ const sortedUrl = BookmarkSorter.sortNodeList(itemsUrl, {
   folderPosition: 'top'
 });
 const urlsAsc = sortedUrl.map(i => i.title);
-console.log('Ordenação por URL (ASC):', urlsAsc);
+console.log('Sort by URL (ASC):', urlsAsc);
 assert.deepStrictEqual(urlsAsc, ['Apple', 'Bing', 'Google', 'Yahoo']);
 
-// 4. Teste de ordenação por Data de Adição
+// 4. Sort by Date Added
 const itemsDate = [
-  { id: '1', title: 'Criado Ontem', url: 'https://site.com/1', dateAdded: 1000 },
-  { id: '2', title: 'Criado Hoje', url: 'https://site.com/2', dateAdded: 3000 },
-  { id: '3', title: 'Criado Anteontem', url: 'https://site.com/3', dateAdded: 500 }
+  { id: '1', title: 'Created Yesterday', url: 'https://site.com/1', dateAdded: 1000 },
+  { id: '2', title: 'Created Today', url: 'https://site.com/2', dateAdded: 3000 },
+  { id: '3', title: 'Created Before Yesterday', url: 'https://site.com/3', dateAdded: 500 }
 ];
 
 const sortedDateDesc = BookmarkSorter.sortNodeList(itemsDate, {
@@ -63,15 +63,15 @@ const sortedDateDesc = BookmarkSorter.sortNodeList(itemsDate, {
   folderPosition: 'top'
 });
 const datesDesc = sortedDateDesc.map(i => i.title);
-console.log('Ordenação por Data (Mais recente primeiro):', datesDesc);
-assert.deepStrictEqual(datesDesc, ['Criado Hoje', 'Criado Ontem', 'Criado Anteontem']);
+console.log('Sort by Date (Newest first):', datesDesc);
+assert.deepStrictEqual(datesDesc, ['Created Today', 'Created Yesterday', 'Created Before Yesterday']);
 
-// 5. Teste de posicionamento de Pastas (Folders Top, Folders Bottom, Mixed)
+// 5. Folder Positioning (Folders Top, Folders Bottom, Mixed)
 const itemsMixed = [
   { id: '1', title: 'Link B', url: 'https://b.com' },
-  { id: '2', title: 'Pasta Z' }, // pasta sem url
+  { id: '2', title: 'Folder Z' }, // folder without url
   { id: '3', title: 'Link A', url: 'https://a.com' },
-  { id: '4', title: 'Pasta A' }  // pasta sem url
+  { id: '4', title: 'Folder A' }  // folder without url
 ];
 
 const foldersTop = BookmarkSorter.sortNodeList(itemsMixed, {
@@ -79,62 +79,62 @@ const foldersTop = BookmarkSorter.sortNodeList(itemsMixed, {
   sortOrder: 'asc',
   folderPosition: 'top'
 }).map(i => i.title);
-console.log('Pastas no Topo:', foldersTop);
-assert.deepStrictEqual(foldersTop, ['Pasta A', 'Pasta Z', 'Link A', 'Link B']);
+console.log('Folders on Top:', foldersTop);
+assert.deepStrictEqual(foldersTop, ['Folder A', 'Folder Z', 'Link A', 'Link B']);
 
 const foldersBottom = BookmarkSorter.sortNodeList(itemsMixed, {
   sortBy: 'title',
   sortOrder: 'asc',
   folderPosition: 'bottom'
 }).map(i => i.title);
-console.log('Pastas no Fim:', foldersBottom);
-assert.deepStrictEqual(foldersBottom, ['Link A', 'Link B', 'Pasta A', 'Pasta Z']);
+console.log('Folders at Bottom:', foldersBottom);
+assert.deepStrictEqual(foldersBottom, ['Link A', 'Link B', 'Folder A', 'Folder Z']);
 
 const foldersMixed = BookmarkSorter.sortNodeList(itemsMixed, {
   sortBy: 'title',
   sortOrder: 'asc',
   folderPosition: 'mixed'
 }).map(i => i.title);
-console.log('Pastas Misturadas:', foldersMixed);
-assert.deepStrictEqual(foldersMixed, ['Link A', 'Link B', 'Pasta A', 'Pasta Z']);
+console.log('Folders Mixed:', foldersMixed);
+assert.deepStrictEqual(foldersMixed, ['Folder A', 'Folder Z', 'Link A', 'Link B']);
 
-// 6. Teste de algoritmo de menor movimentação (LIS) via computeOptimalMoves
-console.log('\n--- Testando computeOptimalMoves (LIS) ---');
-// 6.1 Lista já ordenada (0 movimentos)
+// 6. Minimal move planning (LIS) via computeOptimalMoves
+console.log('\n--- Testing computeOptimalMoves (LIS) ---');
+// 6.1 Already sorted list (0 moves)
 const alreadySorted = ['A', 'B', 'C', 'D', 'E'];
 const moves0 = BookmarkSorter.computeOptimalMoves(alreadySorted, alreadySorted);
-assert.strictEqual(moves0.length, 0, 'Lista já ordenada deve exigir 0 movimentos');
+assert.strictEqual(moves0.length, 0, 'Already sorted list must require strictly 0 moves');
 
-// 6.2 Único item inserido no topo (deve exigir estritamente 1 movimento até o final)
+// 6.2 Single item shifted to beginning (strictly 1 move required to end)
 const initialSingle = ['E', 'A', 'B', 'C', 'D'];
 const targetSingle = ['A', 'B', 'C', 'D', 'E'];
 const moves1 = BookmarkSorter.computeOptimalMoves(initialSingle, targetSingle);
-assert.strictEqual(moves1.length, 1, 'Inserção unitária deve exigir exatamente 1 movimento cirúrgico');
+assert.strictEqual(moves1.length, 1, 'Single item shift must require strictly 1 move');
 assert.deepStrictEqual(moves1[0], { id: 'E', index: 4 });
 
-// 6.3 Lista invertida
+// 6.3 Reversed list
 const initialRev = ['D', 'C', 'B', 'A'];
 const targetRev = ['A', 'B', 'C', 'D'];
 const movesRev = BookmarkSorter.computeOptimalMoves(initialRev, targetRev);
-assert(movesRev.length <= 3, 'Inversão de 4 itens deve exigir no máximo 3 movimentos');
+assert(movesRev.length <= 3, 'Inversion of 4 items must require at most 3 moves');
 
-// Simular aplicação dos movimentos
+// Simulate move execution
 let simList = [...initialRev];
 for (const m of movesRev) {
   const fIdx = simList.indexOf(m.id);
   simList.splice(fIdx, 1);
   simList.splice(m.index, 0, m.id);
 }
-assert.deepStrictEqual(simList, targetRev, 'Simulação de movimentos LIS deve produzir a ordem correta');
+assert.deepStrictEqual(simList, targetRev, 'Simulated LIS moves must produce correct target order');
 
-// 7. Teste de limpeza e ordenação de URLs complexas
-console.log('\n--- Testando cleanUrlForSort com URLs complexas ---');
+// 7. Clean and sort complex URLs
+console.log('\n--- Testing cleanUrlForSort with complex URLs ---');
 assert.strictEqual(BookmarkSorter.cleanUrlForSort('https://www.google.com/search?q=test'), 'google.com/search?q=test');
 assert.strictEqual(BookmarkSorter.cleanUrlForSort('http://github.com:8080/path#hash'), 'github.com:8080/path#hash');
 assert.strictEqual(BookmarkSorter.cleanUrlForSort('ftp://ftp.is.co.za/rfc/rfc1808.txt'), 'ftp.is.co.za/rfc/rfc1808.txt');
 
-// 8. Teste de desempenho e estabilidade de DSU com lista volumosa
-console.log('\n--- Testando estabilidade de DSU com 500 nós ---');
+// 8. Large dataset stability test with DSU (500 items)
+console.log('\n--- Testing DSU stability with 500 nodes ---');
 const largeList = [];
 for (let i = 0; i < 500; i++) {
   largeList.push({
@@ -149,4 +149,4 @@ assert.strictEqual(sortedLarge.length, 500);
 assert.strictEqual(sortedLarge[0].title, 'Item 001');
 assert.strictEqual(sortedLarge[499].title, 'Item 500');
 
-console.log('\n✅ Todos os testes do motor de ordenação (incluindo LIS e DSU) passaram com sucesso!');
+console.log('\n✅ All BookmarkSorter engine tests (LIS, DSU, URLs) passed successfully!');
