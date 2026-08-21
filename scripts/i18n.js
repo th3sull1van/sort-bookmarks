@@ -54,33 +54,27 @@
       }
     }
 
-    // Traduz texto dos elementos [data-i18n]
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (key) {
-        const translated = getMessage(key, null, el.textContent);
+    // Traduz texto, title e placeholder em uma única passagem pelo DOM
+    document.querySelectorAll('[data-i18n], [data-i18n-title], [data-i18n-placeholder]').forEach(el => {
+      const textKey = el.getAttribute('data-i18n');
+      if (textKey) {
+        const translated = getMessage(textKey, null, el.textContent);
         if (translated) {
           el.textContent = translated;
         }
       }
-    });
 
-    // Traduz atributo title [data-i18n-title]
-    document.querySelectorAll('[data-i18n-title]').forEach(el => {
-      const key = el.getAttribute('data-i18n-title');
-      if (key) {
-        const translated = getMessage(key, null, el.getAttribute('title') || '');
+      const titleKey = el.getAttribute('data-i18n-title');
+      if (titleKey) {
+        const translated = getMessage(titleKey, null, el.getAttribute('title') || '');
         if (translated) {
           el.setAttribute('title', translated);
         }
       }
-    });
 
-    // Traduz placeholder [data-i18n-placeholder]
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      const key = el.getAttribute('data-i18n-placeholder');
-      if (key) {
-        const translated = getMessage(key, null, el.getAttribute('placeholder') || '');
+      const placeholderKey = el.getAttribute('data-i18n-placeholder');
+      if (placeholderKey) {
+        const translated = getMessage(placeholderKey, null, el.getAttribute('placeholder') || '');
         if (translated) {
           el.setAttribute('placeholder', translated);
         }
