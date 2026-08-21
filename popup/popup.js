@@ -237,6 +237,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     resultBox.classList.add('hidden');
     progressContainer.classList.remove('hidden');
 
+    // Notifica o Background Service Worker para pausar auto-sort e evitar concorrência
+    if (typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.sendMessage === 'function') {
+      try {
+        await chrome.runtime.sendMessage({ action: 'BEGIN_MANUAL_SORT' });
+      } catch (e) {
+        // Background pode estar inativo, ignora
+      }
+    }
+
     try {
       const stats = await BookmarkSorter.sortBookmarks(
         {
@@ -270,6 +279,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       resultIcon.textContent = '⚠️';
       resultMessage.textContent = error.message || 'Erro ao ordenar.';
     } finally {
+      // Reativa o auto-sort no Background
+      if (typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.sendMessage === 'function') {
+        try {
+          await chrome.runtime.sendMessage({ action: 'END_MANUAL_SORT' });
+        } catch (e) {
+          // Ignora
+        }
+      }
+
       btnSort.disabled = false;
       btnText.textContent = I18n.getMessage('btnSort', null, 'Organizar Marcadores Agora');
       progressContainer.classList.add('hidden');

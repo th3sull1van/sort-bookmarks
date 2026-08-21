@@ -4,7 +4,8 @@
 
 importScripts('scripts/sorter.js');
 
-let isInternalSorting = false;
+let isManualSortingActive = false;
+const activeSortingFolders = new Set();
 let pendingFolders = new Set();
 let debounceTimer = null;
 
@@ -25,11 +26,28 @@ chrome.runtime.onInstalled.addListener(async () => {
   }
 });
 
+// Listener de mensagens para coordenação entre Popup e Background (evita concorrência e race conditions)
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message && message.action === 'BEGIN_MANUAL_SORT') {
+    isManualSortingActive = true;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    pendingFolders.clear();
+    sendResponse({ status: 'ok' });
+  } else if (message && message.action === 'END_MANUAL_SORT') {
+    // Pequeno cooldown para descartar ecos de eventos onMoved residuais do Chrome
+    setTimeout(() => {
+      isManualSortingActive = false;
+    }, 100);
+    sendResponse({ status: 'ok' });
+  }
+  return true;
+});
+
 /**
  * Agenda a ordenação da pasta especificada com debounce e proteção contra loops
  */
 function scheduleAutoSort(folderId) {
-  if (!folderId || folderId === '0' || isInternalSorting) {
+  if (!folderId || folderId === '0' || isManualSortingActive || activeSortingFolders.has(folderId)) {
     return;
   }
 
@@ -48,7 +66,7 @@ function scheduleAutoSort(folderId) {
  * Executa a ordenação nas pastas pendentes respeitando os critérios específicos de cada pasta
  */
 async function executeAutoSort() {
-  if (pendingFolders.size === 0 || isInternalSorting) return;
+  if (pendingFolders.size === 0 || isManualSortingActive) return;
 
   try {
     const data = await chrome.storage.local.get([
@@ -74,10 +92,12 @@ async function executeAutoSort() {
     const foldersToProcess = Array.from(pendingFolders);
     pendingFolders.clear();
 
-    isInternalSorting = true;
-
     for (const fId of foldersToProcess) {
+      if (isManualSortingActive) break;
+
       try {
+        activeSortingFolders.add(fId);
+
         // Usa configurações específicas da pasta se existirem, ou o padrão global
         const specific = folderSettings[fId] || folderSettings['all'] || globalOptions;
         const options = {
@@ -90,27 +110,27 @@ async function executeAutoSort() {
         await BookmarkSorter.sortFolder(fId, options);
       } catch (err) {
         console.warn(`[Auto-Sort] Não foi possível ordenar a pasta ${fId}:`, err);
+      } finally {
+        // Cooldown por pasta para descartar eventos onMoved locais assíncronos
+        setTimeout(() => {
+          activeSortingFolders.delete(fId);
+        }, 100);
       }
     }
   } catch (error) {
     console.error('[Auto-Sort] Erro ao executar ordenação automática:', error);
-  } finally {
-    // Pequeno delay para garantir que eventos onMoved disparados pelo Chrome sejam ignorados
-    setTimeout(() => {
-      isInternalSorting = false;
-    }, 150);
   }
 }
 
 // 1. Quando um novo favorito ou pasta é criado
 chrome.bookmarks.onCreated.addListener((id, bookmark) => {
-  if (isInternalSorting) return;
+  if (isManualSortingActive) return;
   scheduleAutoSort(bookmark.parentId);
 });
 
 // 2. Quando um favorito é renomeado ou tem a URL alterada
 chrome.bookmarks.onChanged.addListener(async (id, changeInfo) => {
-  if (isInternalSorting) return;
+  if (isManualSortingActive) return;
   try {
     const nodes = await chrome.bookmarks.get(id);
     if (nodes && nodes[0] && nodes[0].parentId) {
@@ -123,7 +143,7 @@ chrome.bookmarks.onChanged.addListener(async (id, changeInfo) => {
 
 // 3. Quando um favorito é movido para outra pasta
 chrome.bookmarks.onMoved.addListener((id, moveInfo) => {
-  if (isInternalSorting) return;
+  if (isManualSortingActive) return;
   scheduleAutoSort(moveInfo.parentId);
   if (moveInfo.oldParentId && moveInfo.oldParentId !== moveInfo.parentId) {
     scheduleAutoSort(moveInfo.oldParentId);
