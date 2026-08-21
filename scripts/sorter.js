@@ -11,11 +11,31 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const collator = new Intl.Collator(undefined, {
+  // Usar idioma da interface do Chrome se disponível
+  const uiLang = (typeof chrome !== 'undefined' && chrome.i18n && typeof chrome.i18n.getUILanguage === 'function')
+    ? chrome.i18n.getUILanguage()
+    : undefined;
+
+  const collator = new Intl.Collator(uiLang, {
     numeric: true,
     sensitivity: 'base',
     ignorePunctuation: false
   });
+
+  // Expressão regular pré-compilada para extração rápida de host e caminho sem instanciar new URL()
+  const URL_CLEAN_REGEX = /^(?:[a-z0-9+.-]+:\/\/)?(?:www\.)?([^\/?#]+)(.*)$/i;
+
+  /**
+   * Limpa a URL para ordenação natural (remove protocolo e www para agrupar por domínio)
+   */
+  function cleanUrlForSort(urlStr) {
+    if (!urlStr) return '';
+    const m = String(urlStr).match(URL_CLEAN_REGEX);
+    if (m) {
+      return (m[1].toLowerCase() + m[2]).trim();
+    }
+    return String(urlStr).replace(/^(?:https?:\/\/)?(?:www\.)?/i, '').trim();
+  }
 
   /**
    * Compara dois nós de favoritos baseado nas opções fornecidas.
@@ -73,24 +93,71 @@
   }
 
   /**
-   * Limpa a URL para ordenação natural (remove protocolo para agrupar por domínio)
+   * Ordena uma lista de nós em memória utilizando DSU (Decorate-Sort-Undecorate)
+   * Pré-calcula chaves em O(N) para evitar parsing repetido em loops de comparação.
    */
-  function cleanUrlForSort(urlStr) {
-    if (!urlStr) return '';
-    try {
-      const parsed = new URL(urlStr);
-      let host = parsed.hostname.replace(/^www\./i, '');
-      return host + parsed.pathname + parsed.search + parsed.hash;
-    } catch {
-      return urlStr.replace(/^(https?:\/\/)?(www\.)?/i, '');
-    }
-  }
+  function sortNodeList(nodes, options = {}) {
+    if (!nodes || nodes.length <= 1) return [...(nodes || [])];
 
-  /**
-   * Ordena uma lista de nós em memória.
-   */
-  function sortNodeList(nodes, options) {
-    return [...nodes].sort((a, b) => compareBookmarks(a, b, options));
+    const {
+      sortBy = 'title',
+      sortOrder = 'asc',
+      folderPosition = 'top'
+    } = options;
+
+    const isDesc = sortOrder === 'desc';
+
+    // 1. Decorate: Pré-computa chaves de ordenação em um único passo O(N)
+    const decorated = nodes.map(node => {
+      const isFolder = !node.url;
+      let typePriority = 0;
+      if (folderPosition === 'top') {
+        typePriority = isFolder ? 0 : 1;
+      } else if (folderPosition === 'bottom') {
+        typePriority = isFolder ? 1 : 0;
+      }
+
+      const titleKey = (node.title || '').trim();
+      let primaryKey = null;
+
+      if (sortBy === 'title') {
+        primaryKey = titleKey;
+      } else if (sortBy === 'url') {
+        primaryKey = isFolder ? titleKey : cleanUrlForSort(node.url);
+      } else if (sortBy === 'dateAdded') {
+        primaryKey = node.dateAdded || 0;
+      }
+
+      return {
+        node,
+        typePriority,
+        titleKey,
+        primaryKey
+      };
+    });
+
+    // 2. Sort: Comparador otimizado sobre chaves pré-calculadas
+    decorated.sort((a, b) => {
+      if (a.typePriority !== b.typePriority) {
+        return a.typePriority - b.typePriority;
+      }
+
+      let cmp = 0;
+      if (sortBy === 'dateAdded') {
+        cmp = a.primaryKey - b.primaryKey;
+      } else {
+        cmp = collator.compare(a.primaryKey, b.primaryKey);
+      }
+
+      if (cmp === 0 && sortBy !== 'title') {
+        cmp = collator.compare(a.titleKey, b.titleKey);
+      }
+
+      return isDesc ? -cmp : cmp;
+    });
+
+    // 3. Undecorate: Retorna os nós ordenados
+    return decorated.map(d => d.node);
   }
 
   /**
@@ -186,8 +253,80 @@
   }
 
   /**
+   * Calcula o menor conjunto de operações `move` necessárias para reordenar a lista,
+   * preservando a Longest Increasing Subsequence (LIS) de itens já alinhados.
+   */
+  function computeOptimalMoves(currentIds, targetIds) {
+    const n = targetIds.length;
+    if (n <= 1) return [];
+
+    const targetPos = new Map();
+    for (let i = 0; i < n; i++) {
+      targetPos.set(targetIds[i], i);
+    }
+
+    const seq = currentIds.map(id => targetPos.get(id));
+
+    // LIS via Patience Sorting em O(N log N)
+    const tails = [];
+    const tailIndices = [];
+    const prev = new Array(n).fill(-1);
+
+    for (let i = 0; i < n; i++) {
+      const x = seq[i];
+      let l = 0, r = tails.length;
+      while (l < r) {
+        const mid = (l + r) >> 1;
+        if (tails[mid] < x) l = mid + 1;
+        else r = mid;
+      }
+      tails[l] = x;
+      tailIndices[l] = i;
+      if (l > 0) prev[i] = tailIndices[l - 1];
+    }
+
+    const lisSet = new Set();
+    let curr = tailIndices[tails.length - 1];
+    while (curr !== -1 && curr !== undefined) {
+      lisSet.add(currentIds[curr]);
+      curr = prev[curr];
+    }
+
+    const simulatedIds = [...currentIds];
+    const moves = [];
+
+    // Passo 1: Move apenas itens fora da LIS para o destino correto
+    for (let i = 0; i < targetIds.length; i++) {
+      const targetId = targetIds[i];
+      if (simulatedIds[i] !== targetId && !lisSet.has(targetId)) {
+        const fromIdx = simulatedIds.indexOf(targetId);
+        if (fromIdx !== -1) {
+          simulatedIds.splice(fromIdx, 1);
+          simulatedIds.splice(i, 0, targetId);
+          moves.push({ id: targetId, index: i });
+        }
+      }
+    }
+
+    // Passo 2: Varredura de segurança para qualquer deslocamento residual
+    for (let i = 0; i < targetIds.length; i++) {
+      const targetId = targetIds[i];
+      if (simulatedIds[i] !== targetId) {
+        const fromIdx = simulatedIds.indexOf(targetId);
+        if (fromIdx !== -1) {
+          simulatedIds.splice(fromIdx, 1);
+          simulatedIds.splice(i, 0, targetId);
+          moves.push({ id: targetId, index: i });
+        }
+      }
+    }
+
+    return moves;
+  }
+
+  /**
    * Executa a ordenação em uma pasta específica do Chrome Bookmarks.
-   * Minimiza chamadas de API alterando apenas itens fora de ordem.
+   * Minimiza chamadas de API aplicando algoritmo de menor movimentação (LIS).
    */
   async function sortFolder(folderId, options, stats = { moved: 0, foldersSorted: 0 }) {
     if (typeof chrome === 'undefined' || !chrome.bookmarks) {
@@ -203,26 +342,16 @@
     }
 
     const sorted = sortNodeList(children, options);
-
-    let currentIds = children.map(c => c.id);
+    const currentIds = children.map(c => c.id);
     const targetIds = sorted.map(s => s.id);
 
-    for (let i = 0; i < targetIds.length; i++) {
-      const targetId = targetIds[i];
-      if (currentIds[i] !== targetId) {
-        const fromIdx = currentIds.indexOf(targetId);
-        if (fromIdx !== -1) {
-          currentIds.splice(fromIdx, 1);
-          currentIds.splice(i, 0, targetId);
-
-          await chrome.bookmarks.move(targetId, {
-            parentId: folderId,
-            index: i
-          });
-
-          stats.moved++;
-        }
-      }
+    const moves = computeOptimalMoves(currentIds, targetIds);
+    for (const move of moves) {
+      await chrome.bookmarks.move(move.id, {
+        parentId: folderId,
+        index: move.index
+      });
+      stats.moved++;
     }
 
     stats.foldersSorted++;
@@ -318,6 +447,7 @@
     compareBookmarks,
     cleanUrlForSort,
     sortNodeList,
+    computeOptimalMoves,
     getFoldersList,
     countScopeItems,
     sortFolder,

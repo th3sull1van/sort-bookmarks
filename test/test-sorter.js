@@ -98,4 +98,55 @@ const foldersMixed = BookmarkSorter.sortNodeList(itemsMixed, {
 console.log('Pastas Misturadas:', foldersMixed);
 assert.deepStrictEqual(foldersMixed, ['Link A', 'Link B', 'Pasta A', 'Pasta Z']);
 
-console.log('\n✅ Todos os testes do motor de ordenação passaram com sucesso!');
+// 6. Teste de algoritmo de menor movimentação (LIS) via computeOptimalMoves
+console.log('\n--- Testando computeOptimalMoves (LIS) ---');
+// 6.1 Lista já ordenada (0 movimentos)
+const alreadySorted = ['A', 'B', 'C', 'D', 'E'];
+const moves0 = BookmarkSorter.computeOptimalMoves(alreadySorted, alreadySorted);
+assert.strictEqual(moves0.length, 0, 'Lista já ordenada deve exigir 0 movimentos');
+
+// 6.2 Único item inserido no topo (deve exigir estritamente 1 movimento até o final)
+const initialSingle = ['E', 'A', 'B', 'C', 'D'];
+const targetSingle = ['A', 'B', 'C', 'D', 'E'];
+const moves1 = BookmarkSorter.computeOptimalMoves(initialSingle, targetSingle);
+assert.strictEqual(moves1.length, 1, 'Inserção unitária deve exigir exatamente 1 movimento cirúrgico');
+assert.deepStrictEqual(moves1[0], { id: 'E', index: 4 });
+
+// 6.3 Lista invertida
+const initialRev = ['D', 'C', 'B', 'A'];
+const targetRev = ['A', 'B', 'C', 'D'];
+const movesRev = BookmarkSorter.computeOptimalMoves(initialRev, targetRev);
+assert(movesRev.length <= 3, 'Inversão de 4 itens deve exigir no máximo 3 movimentos');
+
+// Simular aplicação dos movimentos
+let simList = [...initialRev];
+for (const m of movesRev) {
+  const fIdx = simList.indexOf(m.id);
+  simList.splice(fIdx, 1);
+  simList.splice(m.index, 0, m.id);
+}
+assert.deepStrictEqual(simList, targetRev, 'Simulação de movimentos LIS deve produzir a ordem correta');
+
+// 7. Teste de limpeza e ordenação de URLs complexas
+console.log('\n--- Testando cleanUrlForSort com URLs complexas ---');
+assert.strictEqual(BookmarkSorter.cleanUrlForSort('https://www.google.com/search?q=test'), 'google.com/search?q=test');
+assert.strictEqual(BookmarkSorter.cleanUrlForSort('http://github.com:8080/path#hash'), 'github.com:8080/path#hash');
+assert.strictEqual(BookmarkSorter.cleanUrlForSort('ftp://ftp.is.co.za/rfc/rfc1808.txt'), 'ftp.is.co.za/rfc/rfc1808.txt');
+
+// 8. Teste de desempenho e estabilidade de DSU com lista volumosa
+console.log('\n--- Testando estabilidade de DSU com 500 nós ---');
+const largeList = [];
+for (let i = 0; i < 500; i++) {
+  largeList.push({
+    id: String(i),
+    title: `Item ${(500 - i).toString().padStart(3, '0')}`,
+    url: `https://site${i % 20}.com/page/${i}`,
+    dateAdded: 1000000 + i
+  });
+}
+const sortedLarge = BookmarkSorter.sortNodeList(largeList, { sortBy: 'title', sortOrder: 'asc' });
+assert.strictEqual(sortedLarge.length, 500);
+assert.strictEqual(sortedLarge[0].title, 'Item 001');
+assert.strictEqual(sortedLarge[499].title, 'Item 500');
+
+console.log('\n✅ Todos os testes do motor de ordenação (incluindo LIS e DSU) passaram com sucesso!');
