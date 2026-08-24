@@ -108,6 +108,8 @@ sort-bookmarks/
 │   ├── en/messages.json
 │   ├── pt_BR/messages.json
 │   └── ...
+├── docs/                      # Technical specifications & documentation
+│   └── SPECIFICATION.md       # System technical specification & data contracts
 ├── src/                       # Extension source code, one folder per context
 │   ├── background/
 │   │   └── background.js      # Service Worker (real-time Auto-Sort)
@@ -130,7 +132,8 @@ sort-bookmarks/
 ├── .gitignore
 ├── AGENTS.md                  # Engineering & architectural guidelines
 ├── LICENSE                    # MIT License
-└── README.md
+├── README.md                  # Primary documentation (English)
+└── README_pt-BR.md            # Localized documentation (Portuguese)
 ```
 
 ---

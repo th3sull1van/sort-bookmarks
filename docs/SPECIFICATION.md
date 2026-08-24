@@ -60,18 +60,18 @@
 
 | File Path | Execution Context | Primary Responsibility |
 |---|---|---|
-| [`manifest.json`](manifest.json) | Extension Root | Manifest V3 configuration, permissions declaration, entry points, and localized metadata. |
-| [`src/lib/sorter.js`](src/lib/sorter.js) | Universal (Worker / Popup / Node) | Core algorithmic engine: DSU sorting, Patience LIS move planning, URL sanitization, and folder traversal. |
-| [`src/lib/i18n.js`](src/lib/i18n.js) | Popup / UI Context | Internationalization helper, dynamic placeholder substitution, DOM localization pass, and RTL detection. |
-| [`src/background/background.js`](src/background/background.js) | Service Worker (Background) | Event-driven Auto-Sort listener (`onCreated`, `onChanged`, `onMoved`), debounce scheduling, and surgical folder locking. |
-| [`src/popup/popup.html`](src/popup/popup.html) | Extension Action Popup | User interface markup, accessible controls, dropdowns, segmented radio buttons, and status containers. |
-| [`src/popup/popup.css`](src/popup/popup.css) | Extension Action Popup | Glassmorphic design system, CSS variables, responsive typography, and bidirectional (`[dir="rtl"]`) layouts. |
-| [`src/popup/popup.js`](src/popup/popup.js) | Extension Action Popup | UI controller, storage synchronization, scope item calculation, per-folder memory management, and sort execution. |
-| [`_locales/*/messages.json`](_locales) | Root Locale Dictionaries | Translation mappings across 20 languages (36 message keys each). |
-| [`scripts/build-locales.js`](scripts/build-locales.js) | Node.js Build Tooling | Automated compiler generating all 20 `messages.json` files from a unified source dictionary. |
-| [`scripts/generate-png-icons.js`](scripts/generate-png-icons.js) | Node.js Build Tooling | Zero-dependency pure Node.js icon generator (creates 16x16, 48x48, and 128x128 PNG assets from raw buffers). |
-| [`test/test-sorter.js`](test/test-sorter.js) | Node.js Test Runner | Unit test suite for collation, URL normalization, LIS calculations, and DSU stability. |
-| [`test/test-i18n.js`](test/test-i18n.js) | Node.js Test Runner | Automated parity validator verifying 100% key coverage across all 20 locale dictionaries. |
+| [`manifest.json`](../manifest.json) | Extension Root | Manifest V3 configuration, permissions declaration, entry points, and localized metadata. |
+| [`src/lib/sorter.js`](../src/lib/sorter.js) | Universal (Worker / Popup / Node) | Core algorithmic engine: DSU sorting, Patience LIS move planning, URL sanitization, and folder traversal. |
+| [`src/lib/i18n.js`](../src/lib/i18n.js) | Popup / UI Context | Internationalization helper, dynamic placeholder substitution, DOM localization pass, and RTL detection. |
+| [`src/background/background.js`](../src/background/background.js) | Service Worker (Background) | Event-driven Auto-Sort listener (`onCreated`, `onChanged`, `onMoved`), debounce scheduling, and surgical folder locking. |
+| [`src/popup/popup.html`](../src/popup/popup.html) | Extension Action Popup | User interface markup, accessible controls, dropdowns, segmented radio buttons, and status containers. |
+| [`src/popup/popup.css`](../src/popup/popup.css) | Extension Action Popup | Glassmorphic design system, CSS variables, responsive typography, and bidirectional (`[dir="rtl"]`) layouts. |
+| [`src/popup/popup.js`](../src/popup/popup.js) | Extension Action Popup | UI controller, storage synchronization, scope item calculation, per-folder memory management, and sort execution. |
+| [`_locales/*/messages.json`](../_locales) | Root Locale Dictionaries | Translation mappings across 20 languages (36 message keys each). |
+| [`scripts/build-locales.js`](../scripts/build-locales.js) | Node.js Build Tooling | Automated compiler generating all 20 `messages.json` files from a unified source dictionary. |
+| [`scripts/generate-png-icons.js`](../scripts/generate-png-icons.js) | Node.js Build Tooling | Zero-dependency pure Node.js icon generator (creates 16x16, 48x48, and 128x128 PNG assets from raw buffers). |
+| [`test/test-sorter.js`](../test/test-sorter.js) | Node.js Test Runner | Unit test suite for collation, URL normalization, LIS calculations, and DSU stability. |
+| [`test/test-i18n.js`](../test/test-i18n.js) | Node.js Test Runner | Automated parity validator verifying 100% key coverage across all 20 locale dictionaries. |
 
 ---
 

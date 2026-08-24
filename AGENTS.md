@@ -10,7 +10,7 @@ This document establishes the architectural rules, performance invariants, secur
 - **Platform**: Google Chrome Extension (Manifest V3)
 - **Core Philosophy**: *Zero-Dependency*, *High-Performance*, *Privacy-First*, *Internationalized (20 Locales + RTL)*.
 - **Objective**: Organize and sort Chrome bookmarks and folders with extreme speed, minimal surgical I/O, and real-time background Auto-Sort capability.
-- **Language & Documentation Convention**: All core engineering guidelines, developer instructions, and `AGENTS.md` **MUST** be written in **English**. Public documentation is maintained in both English (`README.md`) and Brazilian Portuguese (`README_pt-BR.md`), with technical specifications formalized in `SPECIFICATION.md`.
+- **Language & Documentation Convention**: All core engineering guidelines, developer instructions, and `AGENTS.md` **MUST** be written in **English**. Public documentation is maintained in both English (`README.md`) and Brazilian Portuguese (`README_pt-BR.md`), with technical specifications formalized in `docs/SPECIFICATION.md`.
 
 ---
 
@@ -80,6 +80,8 @@ When extending or modifying this codebase, **strictly preserve the following inv
 ```
 sort-bookmarks/
 ├── _locales/                  # 20 language translation dictionaries
+├── docs/                      # Technical specifications & documentation
+│   └── SPECIFICATION.md       # System technical specification & data contracts
 ├── src/                       # Extension source code, one folder per context
 │   ├── background/
 │   │   └── background.js      # Service Worker (Auto-Sort & cross-context coordination)
@@ -98,7 +100,6 @@ sort-bookmarks/
 │   ├── test-sorter.js         # Unit tests for sorting engine (DSU, LIS, URLs)
 │   └── test-i18n.js           # Translation integrity validation tests
 ├── manifest.json              # Chrome Manifest V3 configuration
-├── SPECIFICATION.md           # System technical specification & data contracts
 ├── AGENTS.md                  # This engineering governance document (English)
 ├── README.md                  # Primary documentation (English)
 └── README_pt-BR.md            # Localized documentation (Portuguese)
@@ -107,11 +108,12 @@ sort-bookmarks/
 ### 5.1. Directory Conventions
 
 - `manifest.json` and `_locales/` remain at the repo root (Chrome requirement for unpacked extensions).
+- `docs/` — technical specifications, architectural designs, and system reference files (`docs/SPECIFICATION.md`).
 - `src/background|popup/` — runtime code organized by execution context; context-independent modules shared across contexts live in `src/lib/`.
 - `scripts/` — Node.js build tooling only. Runtime libraries must never live here nor be imported from extension pages; they belong in `src/lib/`.
 - `assets/icons/` — icons referenced by the manifest; regenerate PNGs with `npm run build:icons`.
 - `test/` — Node.js test suite (`npm test`).
-- Docs and metadata (`AGENTS.md`, `SPECIFICATION.md`, `README*.md`, `LICENSE`, `package.json`) stay at the root.
+- Docs and metadata (`AGENTS.md`, `README*.md`, `LICENSE`, `package.json`) stay at the root.
 
 When adding or moving any file, update **every** reference class and re-verify before loading the extension:
 
@@ -158,7 +160,7 @@ All commits in this repository must follow the **[Conventional Commits](https://
 - `perf`: A code change that improves performance or reduces I/O / memory footprint (e.g., LIS reordering, DSU optimization).
 - `refactor`: A code change that neither fixes a bug nor adds a feature.
 - `test`: Adding missing tests or correcting existing tests.
-- `docs`: Documentation-only changes (`README.md`, `README_pt-BR.md`, `SPECIFICATION.md`, `AGENTS.md`).
+- `docs`: Documentation-only changes (`README.md`, `README_pt-BR.md`, `docs/SPECIFICATION.md`, `AGENTS.md`).
 - `chore`: Tooling, build scripts (`build-locales.js`, `generate-png-icons.js`), dependency/manifest maintenance.
 - `style`: Formatting, whitespace, or lint fixes with zero logic changes.
 
