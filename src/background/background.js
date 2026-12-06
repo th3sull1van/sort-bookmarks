@@ -5,9 +5,35 @@
 importScripts('../lib/sorter.js');
 
 let isManualSortingActive = false;
+let isImportActive = false;
+let manualSortCooldownTimer = null;
 const activeSortingFolders = new Set();
-let pendingFolders = new Set();
+const pendingFolders = new Set();
 let debounceTimer = null;
+
+function beginManualSortLock() {
+  if (manualSortCooldownTimer) {
+    clearTimeout(manualSortCooldownTimer);
+    manualSortCooldownTimer = null;
+  }
+  isManualSortingActive = true;
+  if (debounceTimer) {
+    clearTimeout(debounceTimer);
+    debounceTimer = null;
+  }
+  pendingFolders.clear();
+}
+
+function endManualSortLock() {
+  if (manualSortCooldownTimer) {
+    clearTimeout(manualSortCooldownTimer);
+  }
+  // Short cooldown to discard residual onMoved event echoes from Chrome API
+  manualSortCooldownTimer = setTimeout(() => {
+    isManualSortingActive = false;
+    manualSortCooldownTimer = null;
+  }, 100);
+}
 
 // Initialize default settings upon extension install/update
 chrome.runtime.onInstalled.addListener(async () => {
@@ -29,25 +55,45 @@ chrome.runtime.onInstalled.addListener(async () => {
 // Message listener for Popup <-> Background coordination (prevents race conditions during manual sort)
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message && message.action === 'BEGIN_MANUAL_SORT') {
-    isManualSortingActive = true;
-    if (debounceTimer) clearTimeout(debounceTimer);
-    pendingFolders.clear();
+    beginManualSortLock();
     sendResponse({ status: 'ok' });
   } else if (message && message.action === 'END_MANUAL_SORT') {
-    // Short cooldown to discard residual onMoved event echoes from Chrome API
-    setTimeout(() => {
-      isManualSortingActive = false;
-    }, 100);
+    endManualSortLock();
     sendResponse({ status: 'ok' });
   }
-  return true;
+  return false;
 });
+
+// Port listener ensures manual sort lock is always released if the popup closes abruptly mid-sort
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== 'manual-sort') return;
+  beginManualSortLock();
+  port.onDisconnect.addListener(() => {
+    endManualSortLock();
+  });
+});
+
+// Pause auto-sort during bulk Chrome bookmark imports
+if (chrome.bookmarks.onImportBegan && chrome.bookmarks.onImportEnded) {
+  chrome.bookmarks.onImportBegan.addListener(() => {
+    isImportActive = true;
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+      debounceTimer = null;
+    }
+    pendingFolders.clear();
+  });
+
+  chrome.bookmarks.onImportEnded.addListener(() => {
+    isImportActive = false;
+  });
+}
 
 /**
  * Schedules folder sorting with debounce and loop protection
  */
 function scheduleAutoSort(folderId) {
-  if (!folderId || folderId === '0' || isManualSortingActive || activeSortingFolders.has(folderId)) {
+  if (!folderId || folderId === '0' || isManualSortingActive || isImportActive || activeSortingFolders.has(folderId)) {
     return;
   }
 
@@ -58,6 +104,7 @@ function scheduleAutoSort(folderId) {
   }
 
   debounceTimer = setTimeout(async () => {
+    debounceTimer = null;
     await executeAutoSort();
   }, 300);
 }
@@ -66,7 +113,7 @@ function scheduleAutoSort(folderId) {
  * Executes Auto-Sort on pending folders respecting per-folder preferences
  */
 async function executeAutoSort() {
-  if (pendingFolders.size === 0 || isManualSortingActive) return;
+  if (pendingFolders.size === 0 || isManualSortingActive || isImportActive) return;
 
   try {
     const data = await chrome.storage.local.get([
@@ -124,13 +171,13 @@ async function executeAutoSort() {
 
 // 1. When a new bookmark or folder is created
 chrome.bookmarks.onCreated.addListener((id, bookmark) => {
-  if (isManualSortingActive) return;
+  if (isManualSortingActive || isImportActive) return;
   scheduleAutoSort(bookmark.parentId);
 });
 
 // 2. When a bookmark title or URL is modified
 chrome.bookmarks.onChanged.addListener(async (id, changeInfo) => {
-  if (isManualSortingActive) return;
+  if (isManualSortingActive || isImportActive) return;
   try {
     const nodes = await chrome.bookmarks.get(id);
     if (nodes && nodes[0] && nodes[0].parentId) {
@@ -143,7 +190,7 @@ chrome.bookmarks.onChanged.addListener(async (id, changeInfo) => {
 
 // 3. When a bookmark is moved to another folder or index
 chrome.bookmarks.onMoved.addListener((id, moveInfo) => {
-  if (isManualSortingActive) return;
+  if (isManualSortingActive || isImportActive) return;
   scheduleAutoSort(moveInfo.parentId);
   if (moveInfo.oldParentId && moveInfo.oldParentId !== moveInfo.parentId) {
     scheduleAutoSort(moveInfo.oldParentId);
