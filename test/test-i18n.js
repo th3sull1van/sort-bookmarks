@@ -47,7 +47,10 @@ for (const lang of expectedLocales) {
 // Test I18n helper function
 console.log('\n--- Testing Helper src/lib/i18n.js ---');
 const fallbackMsg = I18n.getMessage('non_existing_key', ['10', '5'], '$1 items and $2 folders');
-assert.strictEqual(fallbackMsg, '10 items and 5 folders', 'Fallback placeholder substitution must work correctly');
+assert.strictEqual(fallbackMsg, '10 items and $2 folders'.replace('$2', '5'), 'Fallback placeholder substitution must work correctly');
+
+const dollarSafeMsg = I18n.getMessage('non_existing_key', ['Prices $& $$ $1'], 'Folder "$1"');
+assert.strictEqual(dollarSafeMsg, 'Folder "Prices $& $$ $1"', 'Fallback substitution must preserve literal $ sequences');
 
 console.log('✅ I18n helper fallback validated successfully!');
 console.log('\n🎉 All internationalization (i18n) tests passed successfully!');

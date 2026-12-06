@@ -11,8 +11,8 @@
     <!-- Header -->
     <header class="app-header">
       <div class="logo-title">
-        <div class="logo-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
           </svg>
         </div>
@@ -28,7 +28,7 @@
       <!-- Target Folder / Scope -->
       <div class="form-group">
         <label for="targetFolder" class="form-label">
-          <span class="label-icon">📂</span>
+          <span class="label-icon" aria-hidden="true">📂</span>
           <span data-i18n="labelTargetFolder">Where to organize:</span>
         </label>
         <div class="select-wrapper">
@@ -44,11 +44,11 @@
       </div>
 
       <!-- Sort Criteria -->
-      <div class="form-group">
-        <label class="form-label">
-          <span class="label-icon">🎯</span>
+      <fieldset class="form-group fieldset-reset">
+        <legend class="form-label">
+          <span class="label-icon" aria-hidden="true">🎯</span>
           <span data-i18n="labelSortBy">Sort criteria:</span>
-        </label>
+        </legend>
         <div class="radio-grid">
           <label class="radio-card">
             <input type="radio" name="sortBy" value="title" checked>
@@ -72,14 +72,14 @@
             </div>
           </label>
         </div>
-      </div>
+      </fieldset>
 
       <!-- Direction & Placement Row -->
       <div class="grid-2-cols">
         <!-- Order Direction -->
         <div class="form-group">
           <label for="sortOrder" class="form-label">
-            <span class="label-icon">↕️</span>
+            <span class="label-icon" aria-hidden="true">↕️</span>
             <span data-i18n="labelDirection">Direction:</span>
           </label>
           <select id="sortOrder" class="form-select">
@@ -91,7 +91,7 @@
         <!-- Folder Position -->
         <div class="form-group">
           <label for="folderPosition" class="form-label">
-            <span class="label-icon">📁</span>
+            <span class="label-icon" aria-hidden="true">📁</span>
             <span data-i18n="labelFolderPosition">Folder Position:</span>
           </label>
           <select id="folderPosition" class="form-select">
@@ -119,7 +119,7 @@
         <label class="switch-label" for="autoSortEnabled">
           <div class="switch-info">
             <span class="switch-title">
-              <span class="switch-icon">⚡</span>
+              <span class="switch-icon" aria-hidden="true">⚡</span>
               <strong data-i18n="optAutoSort">Automatic Sorting</strong>
             </span>
             <small data-i18n="optAutoSortDesc">Automatically sort folder when bookmarks are added</small>
@@ -132,22 +132,22 @@
       </div>
 
       <!-- Status and Progress -->
-      <div id="progressContainer" class="progress-container hidden">
+      <div id="progressContainer" class="progress-container hidden" role="status" aria-live="polite">
         <div class="progress-bar-bg">
           <div id="progressBar" class="progress-bar-fill"></div>
         </div>
         <div id="statusText" class="status-text" data-i18n="btnSorting">Sorting...</div>
       </div>
 
-      <div id="resultBox" class="result-box hidden">
-        <div class="result-icon" id="resultIcon">✅</div>
+      <div id="resultBox" class="result-box hidden" role="status" aria-live="polite">
+        <div class="result-icon" id="resultIcon" aria-hidden="true">✅</div>
         <div class="result-message" id="resultMessage">Bookmarks organized successfully!</div>
       </div>
 
       <!-- Action Button -->
-      <button id="btnSort" class="btn-primary">
-        <span class="btn-icon">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <button id="btnSort" type="button" class="btn-primary">
+        <span class="btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 6h18M6 12h12M9 18h6" />
           </svg>
         </span>

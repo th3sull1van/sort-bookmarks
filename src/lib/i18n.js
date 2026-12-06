@@ -29,7 +29,7 @@
     if (substitutions && typeof result === 'string') {
       const subs = Array.isArray(substitutions) ? substitutions : [substitutions];
       subs.forEach((val, idx) => {
-        result = result.replace(new RegExp(`\\$${idx + 1}`, 'g'), val);
+        result = result.replace(new RegExp(`\\$${idx + 1}`, 'g'), () => String(val));
       });
     }
     return result;

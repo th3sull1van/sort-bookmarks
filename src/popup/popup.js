@@ -22,7 +22,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   const resultIcon = document.getElementById('resultIcon');
   const resultMessage = document.getElementById('resultMessage');
 
+  const VALID_SORT_BY = new Set(['title', 'url', 'dateAdded']);
+
   let folderSettings = {};
+  let globalDefaults = {
+    sortBy: 'title',
+    sortOrder: 'asc',
+    folderPosition: 'top',
+    recursive: true
+  };
   let savedFolderId = 'all';
 
   // 2. Load saved options from storage
@@ -42,7 +50,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const selectedFolder = targetFolderSelect.value;
     applyFolderSettings(selectedFolder);
     await updateScopeInfo();
-    await saveCurrentSettings();
+    await saveSelectedFolder(selectedFolder);
   });
 
   recursiveCheckbox.addEventListener('change', async () => {
@@ -76,9 +84,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
 
       const folders = await BookmarkSorter.getFoldersList();
-      
-      // Clear and re-populate options
-      targetFolderSelect.innerHTML = '';
+      const validFolderIds = new Set(['all']);
+      const isRtl = document.documentElement.dir === 'rtl';
+      const branchGlyph = isRtl ? '┘─ ' : '└─ ';
+
+      // Clear and re-populate options safely without innerHTML
+      targetFolderSelect.replaceChildren();
 
       const allOpt = document.createElement('option');
       allOpt.value = 'all';
@@ -86,12 +97,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       targetFolderSelect.appendChild(allOpt);
 
       folders.forEach(folder => {
+        validFolderIds.add(folder.id);
         const opt = document.createElement('option');
         opt.value = folder.id;
-        
+
         let prefix = '';
         if (folder.depth > 1) {
-          prefix = '　'.repeat(folder.depth - 1) + '└─ ';
+          prefix = '　'.repeat(folder.depth - 1) + branchGlyph;
         } else if (folder.id === '1') {
           prefix = '📌 ';
         } else if (folder.id === '2') {
@@ -106,9 +118,24 @@ document.addEventListener('DOMContentLoaded', async () => {
         targetFolderSelect.appendChild(opt);
       });
 
-      // Restore previous folder selection if valid
-      if (savedFolderId) {
+      // Prune stale settings for deleted folders
+      let pruned = false;
+      for (const id of Object.keys(folderSettings)) {
+        if (!validFolderIds.has(id)) {
+          delete folderSettings[id];
+          pruned = true;
+        }
+      }
+      if (pruned && typeof chrome !== 'undefined' && chrome.storage) {
+        await chrome.storage.local.set({ folderSettings });
+      }
+
+      // Restore previous folder selection only if it still exists
+      if (savedFolderId && validFolderIds.has(savedFolderId)) {
         targetFolderSelect.value = savedFolderId;
+      } else {
+        savedFolderId = 'all';
+        targetFolderSelect.value = 'all';
       }
     } catch (err) {
       console.error('Error populating folders list:', err);
@@ -133,6 +160,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       ]);
 
       folderSettings = data.folderSettings || {};
+      globalDefaults = {
+        sortBy: VALID_SORT_BY.has(data.sortBy) ? data.sortBy : 'title',
+        sortOrder: data.sortOrder || 'asc',
+        folderPosition: data.folderPosition || 'top',
+        recursive: typeof data.recursive === 'boolean' ? data.recursive : true
+      };
 
       if (data.targetFolder) {
         savedFolderId = data.targetFolder;
@@ -150,21 +183,27 @@ document.addEventListener('DOMContentLoaded', async () => {
    * Applies configured sort criteria for a specific folder to the UI
    */
   function applyFolderSettings(folderId) {
-    const settings = folderSettings[folderId] || folderSettings['all'] || {
-      sortBy: 'title',
-      sortOrder: 'asc',
-      folderPosition: 'top',
-      recursive: true
-    };
+    const settings = folderSettings[folderId] || folderSettings['all'] || globalDefaults;
 
-    if (settings.sortBy) {
-      const radio = document.querySelector(`input[name="sortBy"][value="${settings.sortBy}"]`);
-      if (radio) radio.checked = true;
-    }
+    const safeSortBy = VALID_SORT_BY.has(settings.sortBy) ? settings.sortBy : 'title';
+    const radio = document.querySelector(`input[name="sortBy"][value="${safeSortBy}"]`);
+    if (radio) radio.checked = true;
 
     if (settings.sortOrder) sortOrderSelect.value = settings.sortOrder;
     if (settings.folderPosition) folderPositionSelect.value = settings.folderPosition;
     if (typeof settings.recursive === 'boolean') recursiveCheckbox.checked = settings.recursive;
+  }
+
+  /**
+   * Persists only the selected folder without overwriting its inherited settings
+   */
+  async function saveSelectedFolder(folderId) {
+    try {
+      if (typeof chrome === 'undefined' || !chrome.storage) return;
+      await chrome.storage.local.set({ targetFolder: folderId });
+    } catch (e) {
+      console.warn('Could not save selected folder:', e);
+    }
   }
 
   /**
@@ -235,14 +274,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     btnSort.disabled = true;
     btnText.textContent = I18n.getMessage('btnSorting', null, 'Sorting...');
     resultBox.classList.add('hidden');
+    resultBox.classList.remove('error');
+    resultBox.setAttribute('role', 'status');
     progressContainer.classList.remove('hidden');
 
-    // Notify Background Service Worker to pause auto-sort and prevent concurrent race conditions
-    if (typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.sendMessage === 'function') {
-      try {
-        await chrome.runtime.sendMessage({ action: 'BEGIN_MANUAL_SORT' });
-      } catch (e) {
-        // Background worker might be idle/inactive
+    // Notify Background Service Worker to pause auto-sort and prevent concurrent race conditions.
+    // Using a port guarantees lock release via onDisconnect if the popup closes mid-sort.
+    let sortPort = null;
+    if (typeof chrome !== 'undefined' && chrome.runtime) {
+      if (typeof chrome.runtime.connect === 'function') {
+        try {
+          sortPort = chrome.runtime.connect({ name: 'manual-sort' });
+        } catch (e) {
+          // Background worker might be unavailable
+        }
+      }
+      if (typeof chrome.runtime.sendMessage === 'function') {
+        try {
+          await chrome.runtime.sendMessage({ action: 'BEGIN_MANUAL_SORT' });
+        } catch (e) {
+          // Background worker might be idle/inactive
+        }
       }
     }
 
@@ -263,9 +315,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       );
 
       // Display success feedback
-      resultBox.classList.remove('hidden');
+      resultBox.classList.remove('hidden', 'error');
+      resultBox.setAttribute('role', 'status');
       resultIcon.textContent = '🎉';
-      
+
       if (stats.moved > 0) {
         resultMessage.textContent = I18n.getMessage('statusSuccess', [String(stats.foldersSorted), String(stats.moved)], `Success! ${stats.foldersSorted} folder(s) and ${stats.moved} item(s) reorganized.`);
       } else {
@@ -276,6 +329,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (error) {
       console.error('Error during sort:', error);
       resultBox.classList.remove('hidden');
+      resultBox.classList.add('error');
+      resultBox.setAttribute('role', 'alert');
       resultIcon.textContent = '⚠️';
       resultMessage.textContent = error.message || 'Error sorting bookmarks.';
     } finally {
@@ -283,6 +338,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.sendMessage === 'function') {
         try {
           await chrome.runtime.sendMessage({ action: 'END_MANUAL_SORT' });
+        } catch (e) {
+          // Ignore
+        }
+      }
+      if (sortPort) {
+        try {
+          sortPort.disconnect();
         } catch (e) {
           // Ignore
         }
