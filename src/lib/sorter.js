@@ -67,16 +67,9 @@
       const titleB = (b.title || '').trim();
       comparison = collator.compare(titleA, titleB);
     } else if (sortBy === 'url') {
-      // If one of the items is a folder, compare by title
-      if (isAFolder || isBFolder) {
-        const titleA = (a.title || '').trim();
-        const titleB = (b.title || '').trim();
-        comparison = collator.compare(titleA, titleB);
-      } else {
-        const urlA = cleanUrlForSort(a.url);
-        const urlB = cleanUrlForSort(b.url);
-        comparison = collator.compare(urlA, urlB);
-      }
+      const keyA = isAFolder ? (a.title || '').trim() : cleanUrlForSort(a.url);
+      const keyB = isBFolder ? (b.title || '').trim() : cleanUrlForSort(b.url);
+      comparison = collator.compare(keyA, keyB);
     } else if (sortBy === 'dateAdded') {
       const dateA = a.dateAdded || 0;
       const dateB = b.dateAdded || 0;
@@ -173,6 +166,10 @@
     const folderList = [];
 
     function traverse(node, depth = 0) {
+      if (node.unmodifiable) {
+        return;
+      }
+
       if (node.id !== '0') {
         const isFolder = !node.url;
         if (isFolder) {
@@ -296,29 +293,24 @@
     const simulatedIds = [...currentIds];
     const moves = [];
 
-    // Step 1: Move items not in the LIS directly to their target indices
+    // Move only items outside the LIS, placing each relative to its predecessor in targetIds.
+    // This guarantees strictly <= N - |LIS| moves and accounts for Chrome's same-parent
+    // chrome.bookmarks.move() index semantics (when fromIdx < destIdx, Chrome evaluates index
+    // before removal, requiring index = destIdx + 1).
     for (let i = 0; i < targetIds.length; i++) {
       const targetId = targetIds[i];
-      if (simulatedIds[i] !== targetId && !lisSet.has(targetId)) {
-        const fromIdx = simulatedIds.indexOf(targetId);
-        if (fromIdx !== -1) {
-          simulatedIds.splice(fromIdx, 1);
-          simulatedIds.splice(i, 0, targetId);
-          moves.push({ id: targetId, index: i });
-        }
-      }
-    }
+      if (lisSet.has(targetId)) continue;
 
-    // Step 2: Final sweep for any remaining positional drifts
-    for (let i = 0; i < targetIds.length; i++) {
-      const targetId = targetIds[i];
-      if (simulatedIds[i] !== targetId) {
-        const fromIdx = simulatedIds.indexOf(targetId);
-        if (fromIdx !== -1) {
-          simulatedIds.splice(fromIdx, 1);
-          simulatedIds.splice(i, 0, targetId);
-          moves.push({ id: targetId, index: i });
-        }
+      const fromIdx = simulatedIds.indexOf(targetId);
+      if (fromIdx === -1) continue;
+
+      simulatedIds.splice(fromIdx, 1);
+      const destIdx = i === 0 ? 0 : simulatedIds.indexOf(targetIds[i - 1]) + 1;
+      simulatedIds.splice(destIdx, 0, targetId);
+
+      if (fromIdx !== destIdx) {
+        const chromeIndex = fromIdx < destIdx ? destIdx + 1 : destIdx;
+        moves.push({ id: targetId, index: chromeIndex });
       }
     }
 
@@ -336,9 +328,14 @@
 
     const children = await chrome.bookmarks.getChildren(folderId);
     if (!children || children.length <= 1) {
-      if (options.recursive && children && children.length === 1 && !children[0].url) {
+      if (options.recursive && children && children.length === 1 && !children[0].url && !children[0].unmodifiable) {
         await sortFolder(children[0].id, options, stats);
       }
+      return stats;
+    }
+
+    // Skip folders containing unmodifiable (managed) items to avoid Chrome API errors
+    if (children.some(c => c.unmodifiable)) {
       return stats;
     }
 
@@ -359,7 +356,7 @@
 
     if (options.recursive) {
       for (const item of sorted) {
-        if (!item.url) {
+        if (!item.url && !item.unmodifiable) {
           await sortFolder(item.id, options, stats);
         }
       }
@@ -382,8 +379,7 @@
 
     const stats = {
       moved: 0,
-      foldersSorted: 0,
-      totalFolders: 0
+      foldersSorted: 0
     };
 
     if (typeof chrome === 'undefined' || !chrome.bookmarks) {
@@ -410,7 +406,7 @@
     }
 
     for (const folder of targetFolders) {
-      if (!folder.url) {
+      if (!folder.url && !folder.unmodifiable) {
         if (onProgress) {
           const folderName = folder.title || 'Folder';
           const msg = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage('statusProcessing', [folderName])) || `Organizing "${folderName}"...`;
