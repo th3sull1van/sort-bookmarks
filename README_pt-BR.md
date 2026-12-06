@@ -121,8 +121,7 @@ sort-bookmarks/
 │       ├── popup.css          # Estilos responsivos e suporte a RTL
 │       └── popup.js           # Lógica de interface e salvamento por pasta
 ├── scripts/                   # Ferramentas de build (Node.js, fora do pacote)
-│   ├── build-locales.js       # Script construtor dos idiomas
-│   └── generate-png-icons.js  # Gerador dos ícones PNG sem dependências
+│   └── build-locales.js       # Script construtor dos idiomas
 ├── assets/icons/              # Ícones em 16x16, 48x48, 128x128 e SVG
 ├── test/
 │   ├── test-sorter.js         # Testes unitários do motor de ordenação (LIS, DSU)

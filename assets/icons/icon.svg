@@ -1,33 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" fill-rule="evenodd" clip-rule="evenodd" image-rendering="optimizeQuality" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" viewBox="0 0 3153.84 3137.98">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4f46e5" />
-      <stop offset="100%" stop-color="#7c3aed" />
+    <linearGradient id="b" x1="1583.53" x2="1583.53" y1="132.18" y2="2987.28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#247a99"/>
+      <stop offset="1" stop-color="#262f77"/>
     </linearGradient>
-    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#0284c7" />
+    <linearGradient id="a" x1="235.28" x2="2905.33" y1="0" y2="3145.9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#23adf9"/>
+      <stop offset=".012" stop-color="#23adf9"/>
+      <stop offset=".38" stop-color="#65edb0"/>
+      <stop offset="1" stop-color="#fade3a"/>
     </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.25"/>
-    </filter>
+    <linearGradient id="c" x1="684.7" x2="2032.94" y1="240.56" y2="2115.34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#23bdfa"/>
+      <stop offset=".231" stop-color="#23bdfa"/>
+      <stop offset=".749" stop-color="#8ef09b"/>
+      <stop offset="1" stop-color="#f6df4d"/>
+    </linearGradient>
+    <linearGradient id="e" x1="1931.68" x2="2793.57" y1="1640.84" y2="2696.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#baea74"/>
+      <stop offset=".11" stop-color="#baea74"/>
+      <stop offset="1" stop-color="#fcdb3d"/>
+    </linearGradient>
+    <linearGradient id="d" x1="499.65" x2="1477.78" y1="978.43" y2="2595.18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#21c4f6"/>
+      <stop offset=".169" stop-color="#21c4f6"/>
+      <stop offset=".749" stop-color="#8ef09b"/>
+      <stop offset="1" stop-color="#f4dc51"/>
+    </linearGradient>
   </defs>
-
-  <!-- Background rounded rectangle -->
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bgGrad)" filter="url(#shadow)"/>
-
-  <!-- Bookmark Ribbon -->
-  <path d="M34 26 C34 22 37 20 41 20 L69 20 C73 20 76 22 76 26 L76 78 L55 62 L34 78 Z" fill="url(#ribbonGrad)"/>
-
-  <!-- Sort Lines & Arrows -->
-  <!-- Line 1: Long -->
-  <rect x="58" y="32" width="36" height="5" rx="2.5" fill="#ffffff"/>
-  <!-- Line 2: Medium -->
-  <rect x="58" y="44" width="26" height="5" rx="2.5" fill="#ffffff" opacity="0.9"/>
-  <!-- Line 3: Short -->
-  <rect x="58" y="56" width="16" height="5" rx="2.5" fill="#ffffff" opacity="0.8"/>
-
-  <!-- Sort Direction Indicator (Up/Down Arrow badge) -->
-  <circle cx="86" cy="86" r="22" fill="#0ea5e9" filter="url(#shadow)"/>
-  <path d="M80 82 L86 74 L92 82 M86 75 L86 98 M92 90 L86 98 L80 90" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g fill-rule="nonzero">
+    <path fill="url(#a)" d="M2471.78 3137.98H684.69c-380.68 0-684.7-288.16-684.7-689.98V674.13C-.01 314.6 301.37 0 666.18 0h1837.31c359.53 0 650.34 285.51 650.34 634.47v1813.52c0 409.76-293.44 689.98-682.06 689.98z"/>
+    <path fill="url(#b)" d="m2477.07 140.11-1800.3 2.65c-285.51 0-536.65 224.71-536.65 552.52v1742.14c0 311.95 222.06 563.09 552.52 563.09H2448c298.73 0 571.02-211.49 571.02-552.52V695.27c0-301.38-235.28-555.17-541.95-555.17z"/>
+    <path fill="url(#c)" d="m2540.52 1575.6-74.02-100.46c-21.15-29.08-52.88-44.94-103.1-39.66V748.13c0-150.68-129.54-335.74-333.1-335.74h-808.94c23.79-66.09 84.6-132.18 192.99-132.18h901.48c132.18-2.65 224.71 81.95 224.71 222.06h-.01m-520.79 26.43-896.19-5.29c-97.82 0-166.55 60.8-190.34 137.47l806.32.01c177.12-5.29 327.81 134.83 330.45 311.95v771.93l174.48-222.06c.94-270.05 3.49-540.6 2.78-810.59-.41-125.56-110.22-183.42-227.5-183.42m70.51 67.09 23.48 72.73 76.42-.15-61.91 44.8 23.75 72.64-61.74-45.04-61.74 45.04 23.75-72.64-61.91-44.8 76.42.15zM1785.5 830.77l23.48 72.73 76.42-.15-61.91 44.8 23.75 72.64-61.74-45.04-61.74 45.04 23.75-72.64-61.91-44.8 76.42.15zm168.15 142.05c0-89.88-63.45-206.21-222.06-206.21l-893.54.01c-89.88 0-174.48 55.51-198.27 129.54h801.02c169.19 0 325.17 124.25 325.17 341.02v1266.29h42.29c79.31 0 145.4-60.8 145.4-132.18v-174.48c-71.38 0-148.05-87.24-97.82-174.48l100.46-132.18-2.64-917.33zm447.95-550.1-23.48-72.73-23.48 72.73-76.42-.15 61.91 44.8-23.75 72.64 61.74-45.04 61.74 45.04-23.75-72.64 61.91-44.8z"/>
+    <path fill="url(#d)" d="M1446.06 999.28H557.8c-100.46 0-203.56 79.31-203.56 224.71v1356.18c2.65 137.47 121.61 150.68 185.06 100.46l467.92-354.24 475.85 359.53c58.16 47.59 166.55 29.08 169.19-97.82V1223.99c-10.57-87.24-55.51-219.42-206.21-224.71l.01.01zm-436.93 202.57 116.07 359.6 377.86-.72-306.12 221.5 117.45 359.14-305.26-222.68-305.26 222.68 117.45-359.14-306.12-221.5 377.86.72z"/>
+    <path fill="url(#e)" d="m2796.95 2056.74-404.47-515.51c-5.29-7.93-18.5-7.93-26.44 0-37.01 55.51-274.94 348.96-415.05 518.15-7.93 10.57-2.65 29.08 13.22 29.08l222.06.01v568.37c0 26.44 21.15 50.23 47.59 50.23h272.29c26.44 0 47.59-21.15 47.59-47.59v-571.02l235.27.01c7.93-2.65 18.5-18.5 7.93-31.72z"/>
+  </g>
 </svg>

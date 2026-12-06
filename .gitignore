@@ -23,6 +23,7 @@ yarn-error.log*
 
 # Temporary files & Builds
 .system_generated/
+dist/
 tmp/
 temp/
 *.zip
