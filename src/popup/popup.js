@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const allOpt = document.createElement('option');
       allOpt.value = 'all';
-      allOpt.textContent = I18n.getMessage('optAllBookmarks', null, '🌐 All Bookmarks');
+      allOpt.textContent = I18n.getMessage('optAllBookmarks', null, 'All Bookmarks');
       targetFolderSelect.appendChild(allOpt);
 
       folders.forEach(folder => {
@@ -101,18 +101,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         const opt = document.createElement('option');
         opt.value = folder.id;
 
-        let prefix = '';
-        if (folder.depth > 1) {
-          prefix = '　'.repeat(folder.depth - 1) + branchGlyph;
-        } else if (folder.id === '1') {
-          prefix = '📌 ';
-        } else if (folder.id === '2') {
-          prefix = '📁 ';
-        } else if (folder.id === '3') {
-          prefix = '📱 ';
-        } else {
-          prefix = '📁 ';
-        }
+        const prefix = folder.depth > 1
+          ? '\u00A0\u00A0'.repeat(folder.depth - 1) + branchGlyph
+          : '';
 
         opt.textContent = `${prefix}${folder.title}`;
         targetFolderSelect.appendChild(opt);
@@ -317,7 +308,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       // Display success feedback
       resultBox.classList.remove('hidden', 'error');
       resultBox.setAttribute('role', 'status');
-      resultIcon.textContent = '🎉';
 
       if (stats.moved > 0) {
         resultMessage.textContent = I18n.getMessage('statusSuccess', [String(stats.foldersSorted), String(stats.moved)], `Success! ${stats.foldersSorted} folder(s) and ${stats.moved} item(s) reorganized.`);
@@ -331,7 +321,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       resultBox.classList.remove('hidden');
       resultBox.classList.add('error');
       resultBox.setAttribute('role', 'alert');
-      resultIcon.textContent = '⚠️';
       resultMessage.textContent = error.message || 'Error sorting bookmarks.';
     } finally {
       // Re-enable auto-sort in Background Service Worker

@@ -12,11 +12,11 @@
     <header class="app-header">
       <div class="logo-title">
         <div class="logo-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
           </svg>
         </div>
-        <div>
+        <div class="header-text">
           <h1 data-i18n="appTitle">Bookmark Sorter</h1>
           <p class="subtitle" data-i18n="appSubtitle">Organize your bookmarks and folders</p>
         </div>
@@ -27,47 +27,79 @@
     <main class="app-body">
       <!-- Target Folder / Scope -->
       <div class="form-group">
-        <label for="targetFolder" class="form-label">
-          <span class="label-icon" aria-hidden="true">📂</span>
-          <span data-i18n="labelTargetFolder">Where to organize:</span>
-        </label>
+        <div class="label-row">
+          <label for="targetFolder" class="form-label">
+            <svg class="label-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path>
+            </svg>
+            <span data-i18n="labelTargetFolder">Where to organize:</span>
+          </label>
+          <span id="scopeStats" class="scope-stats" data-i18n="statusCalculating">Calculating...</span>
+        </div>
         <div class="select-wrapper">
           <select id="targetFolder" class="form-select">
-            <option value="all" data-i18n="optAllBookmarks">🌐 All Bookmarks</option>
-            <option value="1" data-i18n="optBookmarksBar">📌 Bookmarks Bar</option>
-            <option value="2" data-i18n="optOtherBookmarks">📁 Other Bookmarks</option>
+            <option value="all" data-i18n="optAllBookmarks">All Bookmarks</option>
+            <option value="1" data-i18n="optBookmarksBar">Bookmarks Bar</option>
+            <option value="2" data-i18n="optOtherBookmarks">Other Bookmarks</option>
           </select>
-        </div>
-        <div id="scopeInfo" class="scope-info">
-          <span id="scopeStats" class="badge" data-i18n="statusCalculating">Calculating...</span>
+          <svg class="select-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
         </div>
       </div>
 
       <!-- Sort Criteria -->
       <fieldset class="form-group fieldset-reset">
         <legend class="form-label">
-          <span class="label-icon" aria-hidden="true">🎯</span>
+          <svg class="label-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="21" x2="14" y1="4" y2="4"></line>
+            <line x1="10" x2="3" y1="4" y2="4"></line>
+            <line x1="21" x2="12" y1="12" y2="12"></line>
+            <line x1="8" x2="3" y1="12" y2="12"></line>
+            <line x1="21" x2="16" y1="20" y2="20"></line>
+            <line x1="12" x2="3" y1="20" y2="20"></line>
+            <line x1="14" x2="14" y1="2" y2="6"></line>
+            <line x1="8" x2="8" y1="10" y2="14"></line>
+            <line x1="16" x2="16" y1="18" y2="22"></line>
+          </svg>
           <span data-i18n="labelSortBy">Sort criteria:</span>
         </legend>
         <div class="radio-grid">
           <label class="radio-card">
             <input type="radio" name="sortBy" value="title" checked>
             <div class="card-content">
-              <span class="card-title" data-i18n="sortTitle">🔤 Title / Name</span>
+              <svg class="card-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 16 4 4 4-4"></path>
+                <path d="M7 20V4"></path>
+                <path d="M20 8h-5"></path>
+                <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
+                <path d="M15 14h5l-5 6h5"></path>
+              </svg>
+              <span class="card-title" data-i18n="sortTitle">Title / Name</span>
               <span class="card-desc" data-i18n="sortTitleDesc">Alphabetical (A-Z)</span>
             </div>
           </label>
           <label class="radio-card">
             <input type="radio" name="sortBy" value="url">
             <div class="card-content">
-              <span class="card-title" data-i18n="sortUrl">🔗 URL / Site</span>
+              <svg class="card-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <span class="card-title" data-i18n="sortUrl">URL / Site</span>
               <span class="card-desc" data-i18n="sortUrlDesc">Group by domain</span>
             </div>
           </label>
           <label class="radio-card">
             <input type="radio" name="sortBy" value="dateAdded">
             <div class="card-content">
-              <span class="card-title" data-i18n="sortDate">📅 Date Added</span>
+              <svg class="card-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                <line x1="16" x2="16" y1="2" y2="6"></line>
+                <line x1="8" x2="8" y1="2" y2="6"></line>
+                <line x1="3" x2="21" y1="10" y2="10"></line>
+              </svg>
+              <span class="card-title" data-i18n="sortDate">Date Added</span>
               <span class="card-desc" data-i18n="sortDateDesc">By creation date</span>
             </div>
           </label>
@@ -79,55 +111,89 @@
         <!-- Order Direction -->
         <div class="form-group">
           <label for="sortOrder" class="form-label">
-            <span class="label-icon" aria-hidden="true">↕️</span>
+            <svg class="label-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21 16-4 4-4-4"></path>
+              <path d="M17 20V4"></path>
+              <path d="m3 8 4-4 4 4"></path>
+              <path d="M7 4v16"></path>
+            </svg>
             <span data-i18n="labelDirection">Direction:</span>
           </label>
-          <select id="sortOrder" class="form-select">
-            <option value="asc" data-i18n="dirAsc">Ascending (A-Z / Oldest)</option>
-            <option value="desc" data-i18n="dirDesc">Descending (Z-A / Newest)</option>
-          </select>
+          <div class="select-wrapper">
+            <select id="sortOrder" class="form-select">
+              <option value="asc" data-i18n="dirAsc">Ascending (A-Z / Oldest)</option>
+              <option value="desc" data-i18n="dirDesc">Descending (Z-A / Newest)</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </div>
         </div>
 
         <!-- Folder Position -->
         <div class="form-group">
           <label for="folderPosition" class="form-label">
-            <span class="label-icon" aria-hidden="true">📁</span>
+            <svg class="label-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path>
+              <path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path>
+              <path d="M3 5a2 2 0 0 0 2 2h3"></path>
+              <path d="M3 3v13a2 2 0 0 0 2 2h3"></path>
+            </svg>
             <span data-i18n="labelFolderPosition">Folder Position:</span>
           </label>
-          <select id="folderPosition" class="form-select">
-            <option value="top" data-i18n="posTop">Folders on top</option>
-            <option value="bottom" data-i18n="posBottom">Folders at bottom</option>
-            <option value="mixed" data-i18n="posMixed">Mix folders and links</option>
-          </select>
+          <div class="select-wrapper">
+            <select id="folderPosition" class="form-select">
+              <option value="top" data-i18n="posTop">Folders on top</option>
+              <option value="bottom" data-i18n="posBottom">Folders at bottom</option>
+              <option value="mixed" data-i18n="posMixed">Mix folders and links</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </div>
         </div>
       </div>
 
-      <!-- Options Checkboxes -->
-      <div class="options-container">
-        <label class="checkbox-label">
-          <input type="checkbox" id="recursive" checked>
-          <span class="checkbox-custom"></span>
-          <span class="checkbox-text">
-            <strong data-i18n="optRecursive">Include subfolders</strong>
+      <!-- Unified Settings Group -->
+      <div class="settings-group">
+        <label class="setting-row" for="recursive">
+          <div class="setting-info">
+            <span class="setting-title">
+              <svg class="setting-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path>
+                <path d="M12 10v6"></path>
+                <path d="M9 13h6"></path>
+              </svg>
+              <strong data-i18n="optRecursive">Include subfolders</strong>
+            </span>
             <small data-i18n="optRecursiveDesc">Apply sort to all nested levels</small>
+          </div>
+          <span class="checkbox-control">
+            <input type="checkbox" id="recursive" checked>
+            <span class="checkbox-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
           </span>
         </label>
-      </div>
 
-      <!-- Auto-Sort Feature Toggle -->
-      <div class="auto-sort-container">
-        <label class="switch-label" for="autoSortEnabled">
-          <div class="switch-info">
-            <span class="switch-title">
-              <span class="switch-icon" aria-hidden="true">⚡</span>
+        <div class="setting-divider" aria-hidden="true"></div>
+
+        <label class="setting-row" for="autoSortEnabled">
+          <div class="setting-info">
+            <span class="setting-title">
+              <svg class="setting-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
               <strong data-i18n="optAutoSort">Automatic Sorting</strong>
             </span>
             <small data-i18n="optAutoSortDesc">Automatically sort folder when bookmarks are added</small>
           </div>
-          <div class="toggle-switch">
+          <span class="toggle-switch">
             <input type="checkbox" id="autoSortEnabled">
-            <span class="slider"></span>
-          </div>
+            <span class="slider" aria-hidden="true"></span>
+          </span>
         </label>
       </div>
 
@@ -140,17 +206,25 @@
       </div>
 
       <div id="resultBox" class="result-box hidden" role="status" aria-live="polite">
-        <div class="result-icon" id="resultIcon" aria-hidden="true">✅</div>
+        <div class="result-icon" id="resultIcon" aria-hidden="true">
+          <svg class="icon-success" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <svg class="icon-error" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" x2="12" y1="8" y2="12"></line>
+            <line x1="12" x2="12.01" y1="16" y2="16"></line>
+          </svg>
+        </div>
         <div class="result-message" id="resultMessage">Bookmarks organized successfully!</div>
       </div>
 
       <!-- Action Button -->
       <button id="btnSort" type="button" class="btn-primary">
-        <span class="btn-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 6h18M6 12h12M9 18h6" />
-          </svg>
-        </span>
+        <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18M6 12h12M9 18h6"></path>
+        </svg>
         <span id="btnText" data-i18n="btnSort">Sort Bookmarks Now</span>
       </button>
     </main>
