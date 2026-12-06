@@ -49,7 +49,6 @@ const locales = {
       message: "$1 bookmarks • $2 folders",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • Safe & Fast" },
     untitled: { message: "Untitled" }
   },
 
@@ -98,7 +97,6 @@ const locales = {
       message: "$1 个书签 • $2 个文件夹",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • 安全快捷" },
     untitled: { message: "未命名" }
   },
 
@@ -147,7 +145,6 @@ const locales = {
       message: "$1 बुकमार्क • $2 फ़ोल्डर",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • सुरक्षित और तेज़" },
     untitled: { message: "शीर्षकहीन" }
   },
 
@@ -196,7 +193,6 @@ const locales = {
       message: "$1 marcadores • $2 carpetas",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • Seguro y Rápido" },
     untitled: { message: "Sin título" }
   },
 
@@ -245,7 +241,6 @@ const locales = {
       message: "$1 favoris • $2 dossiers",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • Sûr & Rapide" },
     untitled: { message: "Sans titre" }
   },
 
@@ -294,7 +289,6 @@ const locales = {
       message: "$1 إشارة • $2 مجلد",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • آمن وسريع" },
     untitled: { message: "بدون عنوان" }
   },
 
@@ -343,7 +337,6 @@ const locales = {
       message: "$1 বুকমার্ক • $2 ফোল্ডার",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • নিরাপদ ও দ্রুত" },
     untitled: { message: "শিরোনামহীন" }
   },
 
@@ -392,7 +385,6 @@ const locales = {
       message: "$1 favoritos • $2 pastas",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • Seguro e Rápido" },
     untitled: { message: "Sem título" }
   },
 
@@ -441,7 +433,6 @@ const locales = {
       message: "Закладок: $1 • Папок: $2",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • Безопасно и быстро" },
     untitled: { message: "Без названия" }
   },
 
@@ -490,7 +481,6 @@ const locales = {
       message: "$1 بُک مارکس • $2 فولڈرز",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • محفوظ اور تیز" },
     untitled: { message: "بغیر عنوان" }
   },
 
@@ -539,7 +529,6 @@ const locales = {
       message: "$1 bookmark • $2 folder",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • Aman & Cepat" },
     untitled: { message: "Tanpa judul" }
   },
 
@@ -588,7 +577,6 @@ const locales = {
       message: "$1 Lesezeichen • $2 Ordner",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • Sicher & Schnell" },
     untitled: { message: "Ohne Titel" }
   },
 
@@ -637,7 +625,6 @@ const locales = {
       message: "$1 個のブックマーク • $2 個のフォルダ",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • 安全＆高速" },
     untitled: { message: "無題" }
   },
 
@@ -686,7 +673,6 @@ const locales = {
       message: "$1 बुकमार्क • $2 फोल्डर",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • सुरक्षित आणि जलद" },
     untitled: { message: "शीर्षक नसलेले" }
   },
 
@@ -735,7 +721,6 @@ const locales = {
       message: "$1 బుక్‌మార్క్‌లు • $2 ఫోల్డర్‌లు",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • సురక్షితమైన & వేగవంతమైన" },
     untitled: { message: "శీర్షిక లేనిది" }
   },
 
@@ -784,7 +769,6 @@ const locales = {
       message: "$1 yer işareti • $2 klasör",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • Güvenli ve Hızlı" },
     untitled: { message: "Başlıksız" }
   },
 
@@ -833,7 +817,6 @@ const locales = {
       message: "$1 புக்மார்க்குகள் • $2 கோப்புறைகள்",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • பாதுகாப்பானது & விரைவானது" },
     untitled: { message: "தலைப்பற்றது" }
   },
 
@@ -882,7 +865,6 @@ const locales = {
       message: "$1 dấu trang • $2 thư mục",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • An toàn & Nhanh chóng" },
     untitled: { message: "Không có tiêu đề" }
   },
 
@@ -931,7 +913,6 @@ const locales = {
       message: "북마크 $1개 • 폴더 $2개",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • 안전하고 빠름" },
     untitled: { message: "제목 없음" }
   },
 
@@ -980,7 +961,6 @@ const locales = {
       message: "$1 preferiti • $2 cartelle",
       placeholders: { bookmarks: { content: "$1" }, folders: { content: "$2" } }
     },
-    footerText: { message: "Manifest V3 • Sicuro e Veloce" },
     untitled: { message: "Senza titolo" }
   }
 };
