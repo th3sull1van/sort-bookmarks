@@ -15,34 +15,34 @@
     "message": "কোথায় সাজাবেন:"
   },
   "optAllBookmarks": {
-    "message": "🌐 সমস্ত বুকমার্ক"
+    "message": "সমস্ত বুকমার্ক"
   },
   "optBookmarksBar": {
-    "message": "📌 বুকমার্ক বার"
+    "message": "বুকমার্ক বার"
   },
   "optOtherBookmarks": {
-    "message": "📁 অন্যান্য বুকমার্ক"
+    "message": "অন্যান্য বুকমার্ক"
   },
   "optMobileBookmarks": {
-    "message": "📱 মোবাইল বুকমার্ক"
+    "message": "মোবাইল বুকমার্ক"
   },
   "labelSortBy": {
     "message": "সাজানোর ভিত্তি:"
   },
   "sortTitle": {
-    "message": "🔤 শিরোনাম / নাম"
+    "message": "শিরোনাম / নাম"
   },
   "sortTitleDesc": {
     "message": "বর্ণানুক্রমিক (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 URL / সাইট"
+    "message": "URL / সাইট"
   },
   "sortUrlDesc": {
     "message": "ডোমেন অনুসারে"
   },
   "sortDate": {
-    "message": "📅 যোগ করার তারিখ"
+    "message": "যোগ করার তারিখ"
   },
   "sortDateDesc": {
     "message": "তৈরির তারিখ অনুসারে"

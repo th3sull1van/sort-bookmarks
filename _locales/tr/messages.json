@@ -15,34 +15,34 @@
     "message": "Düzenleme konumu:"
   },
   "optAllBookmarks": {
-    "message": "🌐 Tüm Yer İşaretleri"
+    "message": "Tüm Yer İşaretleri"
   },
   "optBookmarksBar": {
-    "message": "📌 Yer İşareti Çubuğu"
+    "message": "Yer İşareti Çubuğu"
   },
   "optOtherBookmarks": {
-    "message": "📁 Diğer Yer İşaretleri"
+    "message": "Diğer Yer İşaretleri"
   },
   "optMobileBookmarks": {
-    "message": "📱 Mobil Yer İşaretleri"
+    "message": "Mobil Yer İşaretleri"
   },
   "labelSortBy": {
     "message": "Sıralama ölçütü:"
   },
   "sortTitle": {
-    "message": "🔤 Başlık / Ad"
+    "message": "Başlık / Ad"
   },
   "sortTitleDesc": {
     "message": "Alfabetik (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 URL / Site"
+    "message": "URL / Site"
   },
   "sortUrlDesc": {
     "message": "Alan adına göre grupla"
   },
   "sortDate": {
-    "message": "📅 Eklenme Tarihi"
+    "message": "Eklenme Tarihi"
   },
   "sortDateDesc": {
     "message": "Oluşturma tarihine göre"

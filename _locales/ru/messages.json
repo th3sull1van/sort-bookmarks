@@ -15,34 +15,34 @@
     "message": "Где сортировать:"
   },
   "optAllBookmarks": {
-    "message": "🌐 Все закладки"
+    "message": "Все закладки"
   },
   "optBookmarksBar": {
-    "message": "📌 Панель закладок"
+    "message": "Панель закладок"
   },
   "optOtherBookmarks": {
-    "message": "📁 Другие закладки"
+    "message": "Другие закладки"
   },
   "optMobileBookmarks": {
-    "message": "📱 Мобильные закладки"
+    "message": "Мобильные закладки"
   },
   "labelSortBy": {
     "message": "Критерий сортировки:"
   },
   "sortTitle": {
-    "message": "🔤 Название / Имя"
+    "message": "Название / Имя"
   },
   "sortTitleDesc": {
     "message": "По алфавиту (А-Я)"
   },
   "sortUrl": {
-    "message": "🔗 URL / Сайт"
+    "message": "URL / Сайт"
   },
   "sortUrlDesc": {
     "message": "Группировка по домену"
   },
   "sortDate": {
-    "message": "📅 Дата добавления"
+    "message": "Дата добавления"
   },
   "sortDateDesc": {
     "message": "По дате создания"

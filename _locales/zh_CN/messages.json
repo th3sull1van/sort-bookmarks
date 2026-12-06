@@ -15,34 +15,34 @@
     "message": "整理范围："
   },
   "optAllBookmarks": {
-    "message": "🌐 所有书签"
+    "message": "所有书签"
   },
   "optBookmarksBar": {
-    "message": "📌 书签栏"
+    "message": "书签栏"
   },
   "optOtherBookmarks": {
-    "message": "📁 其他书签"
+    "message": "其他书签"
   },
   "optMobileBookmarks": {
-    "message": "📱 移动设备书签"
+    "message": "移动设备书签"
   },
   "labelSortBy": {
     "message": "排序依据："
   },
   "sortTitle": {
-    "message": "🔤 标题 / 名称"
+    "message": "标题 / 名称"
   },
   "sortTitleDesc": {
     "message": "按字母顺序 (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 网址 / 网站"
+    "message": "网址 / 网站"
   },
   "sortUrlDesc": {
     "message": "按域名分组"
   },
   "sortDate": {
-    "message": "📅 添加日期"
+    "message": "添加日期"
   },
   "sortDateDesc": {
     "message": "按创建时间"

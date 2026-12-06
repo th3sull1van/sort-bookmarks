@@ -15,34 +15,34 @@
     "message": "مكان التنظيم:"
   },
   "optAllBookmarks": {
-    "message": "🌐 كل الإشارات المرجعية"
+    "message": "كل الإشارات المرجعية"
   },
   "optBookmarksBar": {
-    "message": "📌 شريط الإشارات"
+    "message": "شريط الإشارات"
   },
   "optOtherBookmarks": {
-    "message": "📁 إشارات أخرى"
+    "message": "إشارات أخرى"
   },
   "optMobileBookmarks": {
-    "message": "📱 إشارات الجوال"
+    "message": "إشارات الجوال"
   },
   "labelSortBy": {
     "message": "معيار الترتيب:"
   },
   "sortTitle": {
-    "message": "🔤 العنوان / الاسم"
+    "message": "العنوان / الاسم"
   },
   "sortTitleDesc": {
     "message": "أبجدياً (أ-ي)"
   },
   "sortUrl": {
-    "message": "🔗 الرابط / الموقع"
+    "message": "الرابط / الموقع"
   },
   "sortUrlDesc": {
     "message": "تجميع حسب النطاق"
   },
   "sortDate": {
-    "message": "📅 تاريخ الإضافة"
+    "message": "تاريخ الإضافة"
   },
   "sortDateDesc": {
     "message": "حسب تاريخ الإنشاء"

@@ -15,34 +15,34 @@
     "message": "Zu sortierender Bereich:"
   },
   "optAllBookmarks": {
-    "message": "🌐 Alle Lesezeichen"
+    "message": "Alle Lesezeichen"
   },
   "optBookmarksBar": {
-    "message": "📌 Lesezeichenleiste"
+    "message": "Lesezeichenleiste"
   },
   "optOtherBookmarks": {
-    "message": "📁 Weitere Lesezeichen"
+    "message": "Weitere Lesezeichen"
   },
   "optMobileBookmarks": {
-    "message": "📱 Mobile Lesezeichen"
+    "message": "Mobile Lesezeichen"
   },
   "labelSortBy": {
     "message": "Sortierkriterium:"
   },
   "sortTitle": {
-    "message": "🔤 Titel / Name"
+    "message": "Titel / Name"
   },
   "sortTitleDesc": {
     "message": "Alphabetisch (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 URL / Website"
+    "message": "URL / Website"
   },
   "sortUrlDesc": {
     "message": "Nach Domain gruppieren"
   },
   "sortDate": {
-    "message": "📅 Hinzugefügt am"
+    "message": "Hinzugefügt am"
   },
   "sortDateDesc": {
     "message": "Nach Erstellungsdatum"

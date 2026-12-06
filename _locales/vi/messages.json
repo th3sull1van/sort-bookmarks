@@ -15,34 +15,34 @@
     "message": "Vị trí sắp xếp:"
   },
   "optAllBookmarks": {
-    "message": "🌐 Tất cả dấu trang"
+    "message": "Tất cả dấu trang"
   },
   "optBookmarksBar": {
-    "message": "📌 Thanh dấu trang"
+    "message": "Thanh dấu trang"
   },
   "optOtherBookmarks": {
-    "message": "📁 Dấu trang khác"
+    "message": "Dấu trang khác"
   },
   "optMobileBookmarks": {
-    "message": "📱 Dấu trang di động"
+    "message": "Dấu trang di động"
   },
   "labelSortBy": {
     "message": "Tiêu chí sắp xếp:"
   },
   "sortTitle": {
-    "message": "🔤 Tiêu đề / Tên"
+    "message": "Tiêu đề / Tên"
   },
   "sortTitleDesc": {
     "message": "Theo bảng chữ cái (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 URL / Trang web"
+    "message": "URL / Trang web"
   },
   "sortUrlDesc": {
     "message": "Nhóm theo tên miền"
   },
   "sortDate": {
-    "message": "📅 Ngày thêm"
+    "message": "Ngày thêm"
   },
   "sortDateDesc": {
     "message": "Theo ngày tạo"

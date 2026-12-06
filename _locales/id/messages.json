@@ -15,34 +15,34 @@
     "message": "Lokasi pengurutan:"
   },
   "optAllBookmarks": {
-    "message": "🌐 Semua Bookmark"
+    "message": "Semua Bookmark"
   },
   "optBookmarksBar": {
-    "message": "📌 Bilah Bookmark"
+    "message": "Bilah Bookmark"
   },
   "optOtherBookmarks": {
-    "message": "📁 Bookmark Lainnya"
+    "message": "Bookmark Lainnya"
   },
   "optMobileBookmarks": {
-    "message": "📱 Bookmark Seluler"
+    "message": "Bookmark Seluler"
   },
   "labelSortBy": {
     "message": "Kriteria pengurutan:"
   },
   "sortTitle": {
-    "message": "🔤 Judul / Nama"
+    "message": "Judul / Nama"
   },
   "sortTitleDesc": {
     "message": "Alfabetis (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 URL / Situs"
+    "message": "URL / Situs"
   },
   "sortUrlDesc": {
     "message": "Kelompokkan menurut domain"
   },
   "sortDate": {
-    "message": "📅 Tanggal Ditambahkan"
+    "message": "Tanggal Ditambahkan"
   },
   "sortDateDesc": {
     "message": "Berdasarkan tanggal dibuat"

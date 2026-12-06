@@ -15,34 +15,34 @@
     "message": "ఎక్కడ నిర్వహించాలి:"
   },
   "optAllBookmarks": {
-    "message": "🌐 అన్ని బుక్‌మార్క్‌లు"
+    "message": "అన్ని బుక్‌మార్క్‌లు"
   },
   "optBookmarksBar": {
-    "message": "📌 బుక్‌మార్క్‌ల బార్"
+    "message": "బుక్‌మార్క్‌ల బార్"
   },
   "optOtherBookmarks": {
-    "message": "📁 ఇతర బుక్‌మార్క్‌లు"
+    "message": "ఇతర బుక్‌మార్క్‌లు"
   },
   "optMobileBookmarks": {
-    "message": "📱 మొబైల్ బుక్‌మార్క్‌లు"
+    "message": "మొబైల్ బుక్‌మార్క్‌లు"
   },
   "labelSortBy": {
     "message": "క్రమబద్ధీకరణ ప్రమాణం:"
   },
   "sortTitle": {
-    "message": "🔤 శీర్షిక / పేరు"
+    "message": "శీర్షిక / పేరు"
   },
   "sortTitleDesc": {
     "message": "అక్షర క్రమం (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 URL / సైట్"
+    "message": "URL / సైట్"
   },
   "sortUrlDesc": {
     "message": "డొమైన్ వారీగా"
   },
   "sortDate": {
-    "message": "📅 జోడించిన తేదీ"
+    "message": "జోడించిన తేదీ"
   },
   "sortDateDesc": {
     "message": "సృష్టించిన తేదీ ప్రకారం"

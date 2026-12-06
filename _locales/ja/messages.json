@@ -15,34 +15,34 @@
     "message": "並べ替え対象："
   },
   "optAllBookmarks": {
-    "message": "🌐 すべてのブックマーク"
+    "message": "すべてのブックマーク"
   },
   "optBookmarksBar": {
-    "message": "📌 ブックマーク バー"
+    "message": "ブックマーク バー"
   },
   "optOtherBookmarks": {
-    "message": "📁 その他のブックマーク"
+    "message": "その他のブックマーク"
   },
   "optMobileBookmarks": {
-    "message": "📱 モバイルのブックマーク"
+    "message": "モバイルのブックマーク"
   },
   "labelSortBy": {
     "message": "並べ替え基準："
   },
   "sortTitle": {
-    "message": "🔤 タイトル / 名前"
+    "message": "タイトル / 名前"
   },
   "sortTitleDesc": {
     "message": "五十音・アルファベット順"
   },
   "sortUrl": {
-    "message": "🔗 URL / サイト"
+    "message": "URL / サイト"
   },
   "sortUrlDesc": {
     "message": "ドメインごとにグループ化"
   },
   "sortDate": {
-    "message": "📅 追加日時"
+    "message": "追加日時"
   },
   "sortDateDesc": {
     "message": "作成日時順"

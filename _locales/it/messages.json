@@ -15,34 +15,34 @@
     "message": "Dove organizzare:"
   },
   "optAllBookmarks": {
-    "message": "🌐 Tutti i preferiti"
+    "message": "Tutti i preferiti"
   },
   "optBookmarksBar": {
-    "message": "📌 Barra dei preferiti"
+    "message": "Barra dei preferiti"
   },
   "optOtherBookmarks": {
-    "message": "📁 Altri preferiti"
+    "message": "Altri preferiti"
   },
   "optMobileBookmarks": {
-    "message": "📱 Preferiti su dispositivo mobile"
+    "message": "Preferiti su dispositivo mobile"
   },
   "labelSortBy": {
     "message": "Criterio di ordinamento:"
   },
   "sortTitle": {
-    "message": "🔤 Titolo / Nome"
+    "message": "Titolo / Nome"
   },
   "sortTitleDesc": {
     "message": "Ordine alfabetico (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 URL / Sito web"
+    "message": "URL / Sito web"
   },
   "sortUrlDesc": {
     "message": "Raggruppa per dominio"
   },
   "sortDate": {
-    "message": "📅 Data di aggiunta"
+    "message": "Data di aggiunta"
   },
   "sortDateDesc": {
     "message": "Per data di creazione"

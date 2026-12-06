@@ -15,34 +15,34 @@
     "message": "कुठे व्यवस्थित करायचे:"
   },
   "optAllBookmarks": {
-    "message": "🌐 सर्व बुकमार्क"
+    "message": "सर्व बुकमार्क"
   },
   "optBookmarksBar": {
-    "message": "📌 बुकमार्क बार"
+    "message": "बुकमार्क बार"
   },
   "optOtherBookmarks": {
-    "message": "📁 इतर बुकमार्क"
+    "message": "इतर बुकमार्क"
   },
   "optMobileBookmarks": {
-    "message": "📱 मोबाइल बुकमार्क"
+    "message": "मोबाइल बुकमार्क"
   },
   "labelSortBy": {
     "message": "सॉर्ट करण्याचे निकष:"
   },
   "sortTitle": {
-    "message": "🔤 शीर्षक / नाव"
+    "message": "शीर्षक / नाव"
   },
   "sortTitleDesc": {
     "message": "वर्णानुक्रमे (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 URL / वेबसाइट"
+    "message": "URL / वेबसाइट"
   },
   "sortUrlDesc": {
     "message": "डोमेननुसार"
   },
   "sortDate": {
-    "message": "📅 जोडल्याची तारीख"
+    "message": "जोडल्याची तारीख"
   },
   "sortDateDesc": {
     "message": "निर्मितीच्या तारखेनुसार"

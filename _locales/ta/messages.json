@@ -15,34 +15,34 @@
     "message": "எங்கு ஒழுங்கமைக்க வேண்டும்:"
   },
   "optAllBookmarks": {
-    "message": "🌐 அனைத்து புக்மார்க்குகளும்"
+    "message": "அனைத்து புக்மார்க்குகளும்"
   },
   "optBookmarksBar": {
-    "message": "📌 புக்மார்க் பட்டி"
+    "message": "புக்மார்க் பட்டி"
   },
   "optOtherBookmarks": {
-    "message": "📁 பிற புக்மார்க்குகள்"
+    "message": "பிற புக்மார்க்குகள்"
   },
   "optMobileBookmarks": {
-    "message": "📱 மொபைல் புக்மார்க்குகள்"
+    "message": "மொபைல் புக்மார்க்குகள்"
   },
   "labelSortBy": {
     "message": "வரிசைப்படுத்தும் முறை:"
   },
   "sortTitle": {
-    "message": "🔤 தலைப்பு / பெயர்"
+    "message": "தலைப்பு / பெயர்"
   },
   "sortTitleDesc": {
     "message": "அகரவரிசை (A-Z)"
   },
   "sortUrl": {
-    "message": "🔗 URL / தளம்"
+    "message": "URL / தளம்"
   },
   "sortUrlDesc": {
     "message": "டொமைன் வாரியாக"
   },
   "sortDate": {
-    "message": "📅 சேர்க்கப்பட்ட தேதி"
+    "message": "சேர்க்கப்பட்ட தேதி"
   },
   "sortDateDesc": {
     "message": "உருவாக்கப்பட்ட தேதி வாரியாக"
